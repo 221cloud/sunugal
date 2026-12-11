@@ -10,6 +10,7 @@ import {
   Text,
   View,
 } from "react-native";
+import type { StyleProp, ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { getLocalDateKey, getUnlockedRegionCount } from "../src/game";
 import { labels } from "../src/i18n";
@@ -26,6 +27,15 @@ const colors = {
   coral: "#E27F67",
   white: "#FFFFFF",
 };
+
+function CauriIcon({ color, style }: { color: string; style?: StyleProp<ViewStyle> }) {
+  return (
+    <View style={[styles.cauriShape, { backgroundColor: color }, style]}>
+      <View style={styles.cauriRidge} />
+      <View style={styles.cauriOpening} />
+    </View>
+  );
+}
 
 export default function HomeScreen() {
   const [progress, setProgress] = useState<Progress | null>(null);
@@ -114,25 +124,29 @@ export default function HomeScreen() {
           <View style={styles.heroArt} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
             <View style={styles.sun} />
             <View style={styles.horizon} />
-            <View style={styles.baobabCanopy} />
-            <View style={styles.baobabTrunk} />
-            <View style={styles.cauriOne}><Text style={styles.shellGlyph}>⌁</Text></View>
-            <View style={styles.cauriTwo}><Text style={styles.shellGlyph}>⌁</Text></View>
+            <View style={styles.paddle} />
+            <View style={styles.pirogueHull}>
+              <View style={styles.pirogueRim} />
+              <View style={styles.pirogueStripeOne} />
+              <View style={styles.pirogueStripeTwo} />
+              <View style={styles.pirogueStripeThree} />
+            </View>
+            <CauriIcon color="#FFE2A2" style={styles.cauriOne} />
+            <CauriIcon color={colors.lime} style={styles.cauriTwo} />
           </View>
-          <Text style={styles.heroFootnote}>CULTURE · LANGUES · HISTOIRES</Text>
+          <Text style={styles.heroFootnote}>Culture · Langues · Histoires</Text>
         </View>
 
         <View style={styles.statsRow}>
           <View style={styles.statCard}>
-            <View style={[styles.statIcon, styles.cauriIcon]}><Text style={styles.cauriGlyph}>⌁</Text></View>
+            <View style={[styles.statIcon, styles.cauriIcon]}><CauriIcon color="#C68D3E" /></View>
             <View>
               <Text style={styles.statLabel}>{text.cauris}</Text>
               <Text style={styles.statValue}>{progress.cauris}</Text>
             </View>
-            <Text style={styles.statUnit}>✦</Text>
           </View>
           <View style={styles.statCard}>
-            <View style={[styles.statIcon, styles.streakIcon]}><Text style={styles.streakGlyph}>✦</Text></View>
+            <View style={[styles.statIcon, styles.streakIcon]}><CauriIcon color={colors.coral} /></View>
             <View>
               <Text style={styles.statLabel}>{text.streak}</Text>
               <Text style={styles.statValue}>{progress.streak}</Text>
@@ -185,7 +199,6 @@ export default function HomeScreen() {
           </View>
           <Text style={styles.unlockHint}>{text.unlockHint}</Text>
         </View>
-        <Text style={styles.footer}>SUNUGAL · JÀNG CI YAWA</Text>
       </ScrollView>
     </SafeAreaView>
   );
@@ -217,19 +230,23 @@ const styles = StyleSheet.create({
   heroArt: { position: "absolute", right: -4, bottom: 0, width: 185, height: 152 },
   sun: { position: "absolute", right: 23, top: 6, width: 53, height: 53, borderRadius: 27, backgroundColor: colors.lime },
   horizon: { position: "absolute", width: 220, height: 75, right: -20, bottom: -34, borderRadius: 110, backgroundColor: colors.darkGreen, transform: [{ rotate: "-9deg" }] },
-  baobabCanopy: { position: "absolute", right: 54, top: 51, width: 68, height: 58, borderRadius: 34, backgroundColor: "#D99A57" },
-  baobabTrunk: { position: "absolute", right: 78, top: 95, height: 57, width: 18, backgroundColor: "#A66B42", borderTopLeftRadius: 8, borderTopRightRadius: 8 },
-  cauriOne: { position: "absolute", right: 13, bottom: 29, width: 30, height: 21, borderRadius: 15, backgroundColor: colors.coral, transform: [{ rotate: "-14deg" }], alignItems: "center", justifyContent: "center" },
-  cauriTwo: { position: "absolute", right: 126, bottom: 16, width: 24, height: 17, borderRadius: 13, backgroundColor: colors.lime, transform: [{ rotate: "15deg" }], alignItems: "center", justifyContent: "center" },
-  shellGlyph: { color: colors.darkGreen, fontSize: 17, fontWeight: "900", lineHeight: 18 },
-  heroFootnote: { position: "absolute", left: 23, bottom: 17, color: "rgba(255,255,255,0.52)", fontSize: 8, letterSpacing: 1.4, fontWeight: "800" },
+  pirogueHull: { position: "absolute", right: 22, top: 98, width: 138, height: 25, borderTopLeftRadius: 12, borderTopRightRadius: 12, borderBottomLeftRadius: 70, borderBottomRightRadius: 70, backgroundColor: colors.coral, overflow: "hidden" },
+  pirogueRim: { position: "absolute", top: 0, left: 5, right: 5, height: 4, borderRadius: 3, backgroundColor: colors.lime },
+  pirogueStripeOne: { position: "absolute", top: 8, left: 20, width: 38, height: 4, borderRadius: 2, backgroundColor: "#F5C45A" },
+  pirogueStripeTwo: { position: "absolute", top: 15, left: 48, width: 34, height: 4, borderRadius: 2, backgroundColor: "#35B49A" },
+  pirogueStripeThree: { position: "absolute", top: 8, right: 17, width: 26, height: 4, borderRadius: 2, backgroundColor: "#F5C45A" },
+  paddle: { position: "absolute", top: 73, right: 32, width: 3, height: 42, borderRadius: 2, backgroundColor: "#F5C45A", transform: [{ rotate: "28deg" }] },
+  cauriShape: { width: 24, height: 14, borderRadius: 9, alignItems: "center", justifyContent: "center", transform: [{ rotate: "-18deg" }] },
+  cauriRidge: { position: "absolute", width: 2, top: 2, bottom: 2, borderRadius: 1, backgroundColor: "rgba(255,255,255,0.72)" },
+  cauriOpening: { width: 9, height: 2, borderRadius: 1, backgroundColor: "#9E6C38" },
+  cauriOne: { position: "absolute", right: 10, bottom: 28, width: 30, height: 21, borderRadius: 15, transform: [{ rotate: "-14deg" }] },
+  cauriTwo: { position: "absolute", right: 126, bottom: 16, width: 24, height: 17, borderRadius: 13, transform: [{ rotate: "15deg" }] },
+  heroFootnote: { position: "absolute", left: 23, right: 155, bottom: 15, color: "#FFFFFF", fontSize: 9, lineHeight: 12, letterSpacing: 0.5, fontWeight: "900" },
   statsRow: { flexDirection: "row", gap: 11, marginTop: 15 },
   statCard: { flex: 1, minHeight: 82, borderRadius: 18, backgroundColor: colors.white, padding: 12, flexDirection: "row", alignItems: "center", gap: 9, shadowColor: "#24483B", shadowOpacity: 0.05, shadowRadius: 12, elevation: 2 },
   statIcon: { width: 37, height: 37, borderRadius: 13, alignItems: "center", justifyContent: "center" },
   cauriIcon: { backgroundColor: "#F7EBD3" },
   streakIcon: { backgroundColor: "#FBE8E2" },
-  cauriGlyph: { color: "#C68D3E", fontSize: 24, fontWeight: "900", transform: [{ rotate: "90deg" }] },
-  streakGlyph: { color: colors.coral, fontSize: 19 },
   statLabel: { color: colors.muted, fontSize: 9, fontWeight: "700" },
   statValue: { color: colors.ink, fontSize: 21, fontWeight: "900", marginTop: 1 },
   statUnit: { marginLeft: "auto", color: "#C5A361", fontSize: 10, fontWeight: "800" },
@@ -259,5 +276,4 @@ const styles = StyleSheet.create({
   regionCaption: { color: colors.muted, fontSize: 10, marginTop: 3 },
   regionCheck: { color: colors.green, fontWeight: "900", fontSize: 18 },
   unlockHint: { color: colors.muted, fontSize: 10, lineHeight: 15, marginTop: 10 },
-  footer: { textAlign: "center", color: "#A8B0A6", fontSize: 8, letterSpacing: 1.4, marginTop: 21, fontWeight: "800" },
 });
