@@ -1,0 +1,22 @@
+export type Language = "fr" | "wo";
+export type QuestionType = "text" | "image" | "audio";
+
+export interface Question {
+  id: string;
+  region: string;
+  langue: Language;
+  type: QuestionType;
+  question: string;
+  choix: string[];
+  reponse: string;
+  explication: string;
+  media: string | null;
+}
+
+export interface Progress {
+  cauris: number;
+  streak: number;
+  lastPlayedDate: string | null;
+  language: Language;
+  seenQuestionIds: string[];
+}

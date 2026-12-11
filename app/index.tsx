@@ -1,0 +1,263 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import {
+  ActivityIndicator,
+  Alert,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { getLocalDateKey, getUnlockedRegionCount } from "../src/game";
+import { labels } from "../src/i18n";
+import { loadProgress, saveProgress } from "../src/storage";
+import type { Language, Progress } from "../src/types";
+
+const colors = {
+  green: "#087B5D",
+  darkGreen: "#064F40",
+  cream: "#F7F3E9",
+  ink: "#183A31",
+  muted: "#77877F",
+  lime: "#E6EF77",
+  coral: "#E27F67",
+  white: "#FFFFFF",
+};
+
+export default function HomeScreen() {
+  const [progress, setProgress] = useState<Progress | null>(null);
+  const [loadError, setLoadError] = useState(false);
+
+  useEffect(() => {
+    loadProgress().then(setProgress).catch(() => setLoadError(true));
+  }, []);
+
+  const updateLanguage = async (language: Language) => {
+    if (!progress || progress.language === language) return;
+    const updated = { ...progress, language };
+    try {
+      await saveProgress(updated);
+      setProgress(updated);
+    } catch {
+      Alert.alert("Erreur", "La préférence de langue n’a pas pu être sauvegardée.");
+    }
+  };
+
+  const onPlay = () => {
+    if (!progress) return;
+    const text = labels[progress.language];
+    if (progress.lastPlayedDate === getLocalDateKey()) {
+      Alert.alert(text.doneTitle, text.doneMessage);
+    } else {
+      Alert.alert(text.play, text.comingSoon);
+    }
+  };
+
+  if (loadError) {
+    return (
+      <SafeAreaView style={styles.centered}>
+        <Text style={styles.errorTitle}>Impossible de charger la partie</Text>
+        <Text style={styles.errorText}>Vérifie le stockage local puis relance l’application.</Text>
+      </SafeAreaView>
+    );
+  }
+
+  if (!progress) {
+    return (
+      <SafeAreaView style={styles.centered}>
+        <ActivityIndicator color={colors.green} />
+      </SafeAreaView>
+    );
+  }
+
+  const text = labels[progress.language];
+  const doneToday = progress.lastPlayedDate === getLocalDateKey();
+
+  return (
+    <SafeAreaView style={styles.safeArea}>
+      <ScrollView contentContainerStyle={styles.page} showsVerticalScrollIndicator={false}>
+        <View style={styles.header}>
+          <View style={styles.brand}>
+            <View style={styles.brandMark}><Text style={styles.brandMarkText}>S</Text></View>
+            <View>
+              <Text style={styles.brandName}>Sunugal</Text>
+              <Text style={styles.brandSlogan}>le jeu du xam-xam</Text>
+            </View>
+          </View>
+          <View style={styles.languageToggle}>
+            {(["fr", "wo"] as const).map((language) => (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityState={{ selected: progress.language === language }}
+                key={language}
+                onPress={() => updateLanguage(language)}
+                style={[styles.languageOption, progress.language === language && styles.languageSelected]}
+              >
+                <Text style={[styles.languageText, progress.language === language && styles.languageTextSelected]}>
+                  {language.toUpperCase()}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+
+        <View style={styles.hero}>
+          <View style={styles.dailyTag}>
+            <View style={styles.tagDot} />
+            <Text style={styles.dailyTagText}>{text.daily}</Text>
+          </View>
+          <Text style={styles.heroTitle}>{text.heroTitle}</Text>
+          <Text style={styles.heroSubtitle}>{text.heroSubtitle}</Text>
+          <View style={styles.heroArt} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            <View style={styles.sun} />
+            <View style={styles.horizon} />
+            <View style={styles.baobabCanopy} />
+            <View style={styles.baobabTrunk} />
+            <View style={styles.cauriOne}><Text style={styles.shellGlyph}>⌁</Text></View>
+            <View style={styles.cauriTwo}><Text style={styles.shellGlyph}>⌁</Text></View>
+          </View>
+          <Text style={styles.heroFootnote}>CULTURE · LANGUES · HISTOIRES</Text>
+        </View>
+
+        <View style={styles.statsRow}>
+          <View style={styles.statCard}>
+            <View style={[styles.statIcon, styles.cauriIcon]}><Text style={styles.cauriGlyph}>⌁</Text></View>
+            <View>
+              <Text style={styles.statLabel}>{text.cauris}</Text>
+              <Text style={styles.statValue}>{progress.cauris}</Text>
+            </View>
+            <Text style={styles.statUnit}>✦</Text>
+          </View>
+          <View style={styles.statCard}>
+            <View style={[styles.statIcon, styles.streakIcon]}><Text style={styles.streakGlyph}>✦</Text></View>
+            <View>
+              <Text style={styles.statLabel}>{text.streak}</Text>
+              <Text style={styles.statValue}>{progress.streak}</Text>
+            </View>
+            <Text style={styles.statUnit}>{text.days}</Text>
+          </View>
+        </View>
+
+        <View style={styles.sectionHeading}>
+          <View>
+            <Text style={styles.sectionEyebrow}>{text.yourJourney}</Text>
+            <Text style={styles.sectionTitle}>{text.dailyChallenge}</Text>
+          </View>
+          <View style={styles.questionCount}>
+            <Text style={styles.questionCountNumber}>05</Text>
+            <Text style={styles.questionCountLabel}>{text.questions}</Text>
+          </View>
+        </View>
+
+        <Pressable
+          accessibilityRole="button"
+          onPress={onPlay}
+          style={({ pressed }) => [styles.playButton, pressed && styles.buttonPressed]}
+        >
+          <View style={styles.playIcon}><Text style={styles.playTriangle}>▶</Text></View>
+          <Text style={styles.playButtonText}>{doneToday ? text.done : text.play}</Text>
+          <Text style={styles.buttonArrow}>→</Text>
+        </Pressable>
+        <Text style={styles.rewardHint}>{doneToday ? text.tomorrow : text.rewardHint}</Text>
+
+        <View style={styles.regionsCard}>
+          <View style={styles.regionsHeading}>
+            <View>
+              <Text style={styles.sectionEyebrow}>{text.explore}</Text>
+              <Text style={styles.regionsTitle}>{text.regionsTitle}</Text>
+            </View>
+            <View style={styles.regionCount}>
+              <Text style={styles.regionCountText}>
+                {String(getUnlockedRegionCount(progress.cauris)).padStart(2, "0")} / 14
+              </Text>
+            </View>
+          </View>
+          <View style={styles.regionRow}>
+            <View style={styles.regionBadge}><Text style={styles.regionNumber}>01</Text></View>
+            <View style={styles.regionCopy}>
+              <Text style={styles.regionName}>Dakar</Text>
+              <Text style={styles.regionCaption}>{text.firstRegion}</Text>
+            </View>
+            <Text style={styles.regionCheck}>✓</Text>
+          </View>
+          <Text style={styles.unlockHint}>{text.unlockHint}</Text>
+        </View>
+        <Text style={styles.footer}>SUNUGAL · JÀNG CI YAWA</Text>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  safeArea: { flex: 1, backgroundColor: colors.cream },
+  page: { width: "100%", maxWidth: 680, alignSelf: "center", paddingHorizontal: 22, paddingTop: 8, paddingBottom: 34 },
+  centered: { flex: 1, backgroundColor: colors.cream, alignItems: "center", justifyContent: "center", padding: 28 },
+  errorTitle: { color: colors.ink, fontSize: 20, fontWeight: "800", textAlign: "center" },
+  errorText: { color: colors.muted, textAlign: "center", marginTop: 10, lineHeight: 22 },
+  header: { height: 62, flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 15 },
+  brand: { flexDirection: "row", alignItems: "center", gap: 10 },
+  brandMark: { width: 42, height: 42, borderRadius: 15, backgroundColor: colors.lime, alignItems: "center", justifyContent: "center", transform: [{ rotate: "-5deg" }] },
+  brandMarkText: { color: colors.green, fontWeight: "900", fontSize: 24 },
+  brandName: { color: colors.ink, fontWeight: "900", fontSize: 17 },
+  brandSlogan: { color: colors.muted, fontSize: 9, marginTop: 3, fontWeight: "700" },
+  languageToggle: { flexDirection: "row", gap: 3, padding: 3, borderRadius: 12, backgroundColor: "#EAEDE3" },
+  languageOption: { minWidth: 36, alignItems: "center", paddingVertical: 7, borderRadius: 9 },
+  languageSelected: { backgroundColor: colors.white },
+  languageText: { color: colors.muted, fontWeight: "800", fontSize: 10 },
+  languageTextSelected: { color: colors.green },
+  hero: { minHeight: 273, borderRadius: 26, padding: 23, backgroundColor: colors.green, overflow: "hidden" },
+  dailyTag: { alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 7, borderRadius: 20, paddingHorizontal: 10, paddingVertical: 6, backgroundColor: "rgba(255,255,255,0.14)" },
+  tagDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.lime },
+  dailyTagText: { color: colors.lime, fontWeight: "800", letterSpacing: 1.1, fontSize: 9, textTransform: "uppercase" },
+  heroTitle: { color: colors.white, fontWeight: "900", fontSize: 32, lineHeight: 37, letterSpacing: -1, marginTop: 16, maxWidth: 280 },
+  heroSubtitle: { color: "rgba(255,255,255,0.78)", fontSize: 12, lineHeight: 19, marginTop: 8, maxWidth: 250 },
+  heroArt: { position: "absolute", right: -4, bottom: 0, width: 185, height: 152 },
+  sun: { position: "absolute", right: 23, top: 6, width: 53, height: 53, borderRadius: 27, backgroundColor: colors.lime },
+  horizon: { position: "absolute", width: 220, height: 75, right: -20, bottom: -34, borderRadius: 110, backgroundColor: colors.darkGreen, transform: [{ rotate: "-9deg" }] },
+  baobabCanopy: { position: "absolute", right: 54, top: 51, width: 68, height: 58, borderRadius: 34, backgroundColor: "#D99A57" },
+  baobabTrunk: { position: "absolute", right: 78, top: 95, height: 57, width: 18, backgroundColor: "#A66B42", borderTopLeftRadius: 8, borderTopRightRadius: 8 },
+  cauriOne: { position: "absolute", right: 13, bottom: 29, width: 30, height: 21, borderRadius: 15, backgroundColor: colors.coral, transform: [{ rotate: "-14deg" }], alignItems: "center", justifyContent: "center" },
+  cauriTwo: { position: "absolute", right: 126, bottom: 16, width: 24, height: 17, borderRadius: 13, backgroundColor: colors.lime, transform: [{ rotate: "15deg" }], alignItems: "center", justifyContent: "center" },
+  shellGlyph: { color: colors.darkGreen, fontSize: 17, fontWeight: "900", lineHeight: 18 },
+  heroFootnote: { position: "absolute", left: 23, bottom: 17, color: "rgba(255,255,255,0.52)", fontSize: 8, letterSpacing: 1.4, fontWeight: "800" },
+  statsRow: { flexDirection: "row", gap: 11, marginTop: 15 },
+  statCard: { flex: 1, minHeight: 82, borderRadius: 18, backgroundColor: colors.white, padding: 12, flexDirection: "row", alignItems: "center", gap: 9, shadowColor: "#24483B", shadowOpacity: 0.05, shadowRadius: 12, elevation: 2 },
+  statIcon: { width: 37, height: 37, borderRadius: 13, alignItems: "center", justifyContent: "center" },
+  cauriIcon: { backgroundColor: "#F7EBD3" },
+  streakIcon: { backgroundColor: "#FBE8E2" },
+  cauriGlyph: { color: "#C68D3E", fontSize: 24, fontWeight: "900", transform: [{ rotate: "90deg" }] },
+  streakGlyph: { color: colors.coral, fontSize: 19 },
+  statLabel: { color: colors.muted, fontSize: 9, fontWeight: "700" },
+  statValue: { color: colors.ink, fontSize: 21, fontWeight: "900", marginTop: 1 },
+  statUnit: { marginLeft: "auto", color: "#C5A361", fontSize: 10, fontWeight: "800" },
+  sectionHeading: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-end", marginTop: 25, marginBottom: 13 },
+  sectionEyebrow: { color: colors.green, fontSize: 9, fontWeight: "900", letterSpacing: 1.3 },
+  sectionTitle: { color: colors.ink, fontSize: 20, fontWeight: "900", marginTop: 4, letterSpacing: -0.4 },
+  questionCount: { flexDirection: "row", alignItems: "baseline", gap: 4 },
+  questionCountNumber: { color: colors.ink, fontSize: 16, fontWeight: "900" },
+  questionCountLabel: { color: colors.muted, fontSize: 10, fontWeight: "700" },
+  playButton: { height: 60, borderRadius: 17, backgroundColor: colors.ink, flexDirection: "row", alignItems: "center", paddingHorizontal: 14, gap: 12 },
+  buttonPressed: { opacity: 0.86, transform: [{ scale: 0.99 }] },
+  playIcon: { width: 34, height: 34, borderRadius: 12, backgroundColor: colors.lime, alignItems: "center", justifyContent: "center" },
+  playTriangle: { color: colors.darkGreen, fontSize: 12, marginLeft: 2 },
+  playButtonText: { color: colors.white, fontSize: 15, fontWeight: "900", flex: 1 },
+  buttonArrow: { color: colors.lime, fontSize: 22, fontWeight: "700" },
+  rewardHint: { color: colors.muted, fontSize: 10, textAlign: "center", marginTop: 9 },
+  regionsCard: { marginTop: 24, padding: 16, borderRadius: 20, backgroundColor: "#ECEFE4" },
+  regionsHeading: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+  regionsTitle: { color: colors.ink, fontWeight: "900", fontSize: 17, marginTop: 4 },
+  regionCount: { backgroundColor: colors.white, paddingVertical: 6, paddingHorizontal: 10, borderRadius: 10 },
+  regionCountText: { color: colors.green, fontSize: 9, fontWeight: "900", letterSpacing: 0.5 },
+  regionRow: { marginTop: 14, padding: 11, borderRadius: 15, backgroundColor: colors.white, flexDirection: "row", alignItems: "center", gap: 11 },
+  regionBadge: { width: 38, height: 38, borderRadius: 13, backgroundColor: colors.green, alignItems: "center", justifyContent: "center" },
+  regionNumber: { color: colors.white, fontSize: 10, fontWeight: "900" },
+  regionCopy: { flex: 1 },
+  regionName: { color: colors.ink, fontWeight: "900", fontSize: 13 },
+  regionCaption: { color: colors.muted, fontSize: 10, marginTop: 3 },
+  regionCheck: { color: colors.green, fontWeight: "900", fontSize: 18 },
+  unlockHint: { color: colors.muted, fontSize: 10, lineHeight: 15, marginTop: 10 },
+  footer: { textAlign: "center", color: "#A8B0A6", fontSize: 8, letterSpacing: 1.4, marginTop: 21, fontWeight: "800" },
+});
