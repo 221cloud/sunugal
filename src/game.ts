@@ -8,6 +8,15 @@ export const DAILY_QUESTION_COUNT = 5;
 
 export const questions = questionData as Question[];
 
+export function shuffleChoices<T>(choices: T[], random = Math.random): T[] {
+  const shuffled = [...choices];
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const otherIndex = Math.floor(random() * (index + 1));
+    [shuffled[index], shuffled[otherIndex]] = [shuffled[otherIndex], shuffled[index]];
+  }
+  return shuffled;
+}
+
 export function getLocalDateKey(date = new Date()): string {
   return [
     date.getFullYear(),

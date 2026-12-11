@@ -15,6 +15,7 @@ import {
   DAILY_QUESTION_COUNT,
   getDailyQuestions,
   getLocalDateKey,
+  shuffleChoices,
 } from "../src/game";
 import { labels } from "../src/i18n";
 import { loadProgress, saveProgress } from "../src/storage";
@@ -62,7 +63,10 @@ export default function QuizScreen() {
           setCompletedToday(true);
           return;
         }
-        const questions = getDailyQuestions(progress.seenQuestionIds);
+        const questions = getDailyQuestions(progress.seenQuestionIds).map((question) => ({
+          ...question,
+          choix: shuffleChoices(question.choix),
+        }));
         if (questions.length !== DAILY_QUESTION_COUNT) {
           throw new Error("Le nombre de questions du défi quotidien est invalide.");
         }

@@ -15,10 +15,10 @@
     "region": "Dakar",
     "langue": "fr",
     "type": "text",
-    "question": "Que signifie l’expression wolof « Jërëjëf » ?",
-    "choix": ["Bonjour", "Merci", "À bientôt", "Bienvenue"],
+    "question": "Que veut dire « Jërëjëf » ?",
+    "choix": ["Merci", "Bonjour", "Au revoir"],
     "reponse": "Merci",
-    "explication": "À vérifier — « Jërëjëf » est une formule wolof courante pour remercier.",
+    "explication": "À vérifier — C'est un remerciement en wolof.",
     "media": null
   },
   {
@@ -26,10 +26,10 @@
     "region": "Dakar",
     "langue": "fr",
     "type": "text",
-    "question": "Sur quelle île se trouve la Maison des Esclaves ?",
-    "choix": ["Île de Gorée", "Île de Ngor", "Île de Carabane", "Île de Yoff"],
-    "reponse": "Île de Gorée",
-    "explication": "À vérifier — La Maison des Esclaves est située sur l’île de Gorée, au large de Dakar.",
+    "question": "Quelle île abrite la Maison des Esclaves ?",
+    "choix": ["Gorée", "Ngor", "Carabane"],
+    "reponse": "Gorée",
+    "explication": "À vérifier — Gorée est inscrite au patrimoine mondial de l'UNESCO.",
     "media": null
   },
   {
@@ -37,10 +37,10 @@
     "region": "Dakar",
     "langue": "fr",
     "type": "text",
-    "question": "Quel plat est souvent présenté comme le plat national du Sénégal ?",
-    "choix": ["Thiéboudiène", "Attiéké", "Fufu", "Thiebou yapp"],
-    "reponse": "Thiéboudiène",
-    "explication": "À vérifier — Le thiéboudiène (riz au poisson) est souvent décrit comme un plat emblématique du Sénégal.",
+    "question": "Quel est le plat à base de riz et de poisson ?",
+    "choix": ["Thiéboudienne", "Yassa", "Mafé"],
+    "reponse": "Thiéboudienne",
+    "explication": "À vérifier — « Ceeb u jën » signifie riz au poisson.",
     "media": null
   },
   {
@@ -48,10 +48,76 @@
     "region": "Dakar",
     "langue": "fr",
     "type": "text",
-    "question": "Quel autre nom porte le lac Rose, près de Dakar ?",
-    "choix": ["Lac Retba", "Lac de Guiers", "Lac Tanma", "Lac Mbeubeuss"],
+    "question": "Quel lac est célèbre pour sa couleur rose ?",
+    "choix": ["Lac Retba", "Lac de Guiers", "Lac Tanma"],
     "reponse": "Lac Retba",
-    "explication": "À vérifier — Le lac Retba, aussi appelé lac Rose, est situé au nord-est de Dakar.",
+    "explication": "À vérifier — Sa couleur vient de micro-organismes adaptés au sel.",
+    "media": null
+  },
+  {
+    "id": "pont-faidherbe",
+    "region": "Saint-Louis",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel pont célèbre mène à l'île de Saint-Louis ?",
+    "choix": ["Faidherbe", "Émile Badiane", "Sénégambie"],
+    "reponse": "Faidherbe",
+    "explication": "À vérifier — Le pont Faidherbe est un symbole de la ville.",
+    "media": null
+  },
+  {
+    "id": "parc-djoudj",
+    "region": "Saint-Louis",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel parc est réputé pour ses oiseaux migrateurs ?",
+    "choix": ["Djoudj", "Niokolo-Koba", "Basse-Casamance"],
+    "reponse": "Djoudj",
+    "explication": "À vérifier — Le Djoudj accueille de nombreux pélicans.",
+    "media": null
+  },
+  {
+    "id": "grande-mosquee-touba",
+    "region": "Diourbel",
+    "langue": "fr",
+    "type": "text",
+    "question": "Dans quelle ville se trouve la grande mosquée mouride ?",
+    "choix": ["Touba", "Tivaouane", "Mbacké"],
+    "reponse": "Touba",
+    "explication": "À vérifier — Touba est la ville sainte du mouridisme.",
+    "media": null
+  },
+  {
+    "id": "fleuve-casamance",
+    "region": "Ziguinchor",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel fleuve traverse Ziguinchor ?",
+    "choix": ["Casamance", "Gambie", "Saloum"],
+    "reponse": "Casamance",
+    "explication": "À vérifier — Le fleuve a donné son nom à la Casamance.",
+    "media": null
+  },
+  {
+    "id": "parc-niokolo-koba",
+    "region": "Tambacounda",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel grand parc national se trouve dans l'est du pays ?",
+    "choix": ["Niokolo-Koba", "Djoudj", "Langue de Barbarie"],
+    "reponse": "Niokolo-Koba",
+    "explication": "À vérifier — Il abrite une faune très variée.",
+    "media": null
+  },
+  {
+    "id": "delta-saloum",
+    "region": "Fatick",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel delta est connu pour ses mangroves ?",
+    "choix": ["Saloum", "Niger", "Volta"],
+    "reponse": "Saloum",
+    "explication": "À vérifier — Le delta du Saloum est classé à l'UNESCO.",
     "media": null
   }
 ]
