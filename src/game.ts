@@ -80,3 +80,35 @@ export function getNextStreak(
   const yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
   return progress.lastPlayedDate === getLocalDateKey(yesterday) ? progress.streak + 1 : 1;
 }
+
+export function completeDailyQuiz(
+  progress: Progress,
+  dailyQuestions: Question[],
+  correctAnswers: number,
+  today = new Date(),
+): Progress {
+  if (
+    dailyQuestions.length !== DAILY_QUESTION_COUNT ||
+    !Number.isInteger(correctAnswers) ||
+    correctAnswers < 0 ||
+    correctAnswers > dailyQuestions.length
+  ) {
+    throw new Error("Le résultat du quiz quotidien est invalide.");
+  }
+
+  let cauris = progress.cauris;
+  for (let answer = 0; answer < correctAnswers; answer += 1) {
+    cauris = awardAnswer(cauris, true);
+  }
+
+  const dateKey = getLocalDateKey(today);
+  return {
+    ...progress,
+    cauris,
+    streak: getNextStreak(progress, today),
+    lastPlayedDate: dateKey,
+    lastScore: correctAnswers,
+    lastScoreDate: dateKey,
+    seenQuestionIds: getNextQuestionHistory(progress, dailyQuestions),
+  };
+}

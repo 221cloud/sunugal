@@ -7,6 +7,8 @@ export const initialProgress: Progress = {
   cauris: 0,
   streak: 0,
   lastPlayedDate: null,
+  lastScore: null,
+  lastScoreDate: null,
   language: "fr",
   seenQuestionIds: [],
 };
@@ -20,19 +22,24 @@ export async function loadProgress(): Promise<Progress> {
     throw new Error("Les données locales de Sunugal sont invalides.");
   }
   const value = parsed as Partial<Progress>;
+  const lastScore = value.lastScore ?? null;
+  const lastScoreDate = value.lastScoreDate ?? null;
   if (
     !Number.isInteger(value.cauris) ||
     (value.cauris ?? -1) < 0 ||
     !Number.isInteger(value.streak) ||
     (value.streak ?? -1) < 0 ||
     (value.lastPlayedDate !== null && typeof value.lastPlayedDate !== "string") ||
+    (lastScore !== null &&
+      (!Number.isInteger(lastScore) || lastScore < 0 || lastScore > 5)) ||
+    (lastScoreDate !== null && typeof lastScoreDate !== "string") ||
     (value.language !== "fr" && value.language !== "wo") ||
     !Array.isArray(value.seenQuestionIds) ||
     !value.seenQuestionIds.every((id) => typeof id === "string")
   ) {
     throw new Error("Les données locales de Sunugal sont invalides.");
   }
-  return value as Progress;
+  return { ...value, lastScore, lastScoreDate } as Progress;
 }
 
 export async function saveProgress(progress: Progress): Promise<void> {

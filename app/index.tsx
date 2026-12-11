@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useState } from "react";
+import { useFocusEffect, useRouter } from "expo-router";
 import {
   ActivityIndicator,
   Alert,
@@ -28,22 +29,41 @@ const colors = {
   white: "#FFFFFF",
 };
 
-function CauriIcon({ color, style }: { color: string; style?: StyleProp<ViewStyle> }) {
+function CauriIcon({ style }: { style?: StyleProp<ViewStyle> }) {
   return (
-    <View style={[styles.cauriShape, { backgroundColor: color }, style]}>
-      <View style={styles.cauriRidge} />
+    <View style={[styles.cauriShape, style]}>
       <View style={styles.cauriOpening} />
+      <View style={[styles.cauriTooth, styles.cauriToothLeftTop]} />
+      <View style={[styles.cauriTooth, styles.cauriToothRightUpper]} />
+      <View style={[styles.cauriTooth, styles.cauriToothLeftLower]} />
+      <View style={[styles.cauriTooth, styles.cauriToothRightBottom]} />
     </View>
   );
 }
 
 export default function HomeScreen() {
+  const router = useRouter();
   const [progress, setProgress] = useState<Progress | null>(null);
   const [loadError, setLoadError] = useState(false);
 
-  useEffect(() => {
-    loadProgress().then(setProgress).catch(() => setLoadError(true));
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
+      loadProgress()
+        .then((value) => {
+          if (active) {
+            setProgress(value);
+            setLoadError(false);
+          }
+        })
+        .catch(() => {
+          if (active) setLoadError(true);
+        });
+      return () => {
+        active = false;
+      };
+    }, []),
+  );
 
   const updateLanguage = async (language: Language) => {
     if (!progress || progress.language === language) return;
@@ -62,7 +82,7 @@ export default function HomeScreen() {
     if (progress.lastPlayedDate === getLocalDateKey()) {
       Alert.alert(text.doneTitle, text.doneMessage);
     } else {
-      Alert.alert(text.play, text.comingSoon);
+      router.push("/quiz");
     }
   };
 
@@ -94,7 +114,7 @@ export default function HomeScreen() {
             <View style={styles.brandMark}><Text style={styles.brandMarkText}>S</Text></View>
             <View>
               <Text style={styles.brandName}>Sunugal</Text>
-              <Text style={styles.brandSlogan}>le jeu du xam-xam</Text>
+              <Text style={styles.brandSlogan}>{text.brandSlogan}</Text>
             </View>
           </View>
           <View style={styles.languageToggle}>
@@ -131,22 +151,20 @@ export default function HomeScreen() {
               <View style={styles.pirogueStripeTwo} />
               <View style={styles.pirogueStripeThree} />
             </View>
-            <CauriIcon color="#FFE2A2" style={styles.cauriOne} />
-            <CauriIcon color={colors.lime} style={styles.cauriTwo} />
           </View>
-          <Text style={styles.heroFootnote}>Culture · Langues · Histoires</Text>
+          <Text style={styles.heroFootnote}>{text.heroFootnote}</Text>
         </View>
 
         <View style={styles.statsRow}>
           <View style={styles.statCard}>
-            <View style={[styles.statIcon, styles.cauriIcon]}><CauriIcon color="#C68D3E" /></View>
+            <View style={[styles.statIcon, styles.cauriIcon]}><CauriIcon /></View>
             <View>
               <Text style={styles.statLabel}>{text.cauris}</Text>
               <Text style={styles.statValue}>{progress.cauris}</Text>
             </View>
           </View>
           <View style={styles.statCard}>
-            <View style={[styles.statIcon, styles.streakIcon]}><CauriIcon color={colors.coral} /></View>
+            <View style={[styles.statIcon, styles.streakIcon]}><CauriIcon /></View>
             <View>
               <Text style={styles.statLabel}>{text.streak}</Text>
               <Text style={styles.statValue}>{progress.streak}</Text>
@@ -236,11 +254,13 @@ const styles = StyleSheet.create({
   pirogueStripeTwo: { position: "absolute", top: 15, left: 48, width: 34, height: 4, borderRadius: 2, backgroundColor: "#35B49A" },
   pirogueStripeThree: { position: "absolute", top: 8, right: 17, width: 26, height: 4, borderRadius: 2, backgroundColor: "#F5C45A" },
   paddle: { position: "absolute", top: 73, right: 32, width: 3, height: 42, borderRadius: 2, backgroundColor: "#F5C45A", transform: [{ rotate: "28deg" }] },
-  cauriShape: { width: 24, height: 14, borderRadius: 9, alignItems: "center", justifyContent: "center", transform: [{ rotate: "-18deg" }] },
-  cauriRidge: { position: "absolute", width: 2, top: 2, bottom: 2, borderRadius: 1, backgroundColor: "rgba(255,255,255,0.72)" },
-  cauriOpening: { width: 9, height: 2, borderRadius: 1, backgroundColor: "#9E6C38" },
-  cauriOne: { position: "absolute", right: 10, bottom: 28, width: 30, height: 21, borderRadius: 15, transform: [{ rotate: "-14deg" }] },
-  cauriTwo: { position: "absolute", right: 126, bottom: 16, width: 24, height: 17, borderRadius: 13, transform: [{ rotate: "15deg" }] },
+  cauriShape: { width: 24, height: 14, borderRadius: 9, borderWidth: 1, borderColor: "#D6BF8E", backgroundColor: "#F8EBCF", alignItems: "center", justifyContent: "center", transform: [{ rotate: "-18deg" }] },
+  cauriOpening: { position: "absolute", width: 3, height: 8, borderRadius: 2, backgroundColor: "#8B6032" },
+  cauriTooth: { position: "absolute", width: 3, height: 1.5, borderRadius: 1, backgroundColor: "#FFF9EC" },
+  cauriToothLeftTop: { left: 8, top: 3 },
+  cauriToothRightUpper: { left: 13, top: 4.5 },
+  cauriToothLeftLower: { left: 8, top: 7 },
+  cauriToothRightBottom: { left: 13, top: 8.5 },
   heroFootnote: { position: "absolute", left: 23, right: 155, bottom: 15, color: "#FFFFFF", fontSize: 9, lineHeight: 12, letterSpacing: 0.5, fontWeight: "900" },
   statsRow: { flexDirection: "row", gap: 11, marginTop: 15 },
   statCard: { flex: 1, minHeight: 82, borderRadius: 18, backgroundColor: colors.white, padding: 12, flexDirection: "row", alignItems: "center", gap: 9, shadowColor: "#24483B", shadowOpacity: 0.05, shadowRadius: 12, elevation: 2 },

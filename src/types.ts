@@ -17,6 +17,8 @@ export interface Progress {
   cauris: number;
   streak: number;
   lastPlayedDate: string | null;
+  lastScore: number | null;
+  lastScoreDate: string | null;
   language: Language;
   seenQuestionIds: string[];
 }
