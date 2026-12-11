@@ -13,6 +13,7 @@ import {
 } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { regions } from "../data/regions";
 import { getLocalDateKey, getUnlockedRegionCount } from "../src/game";
 import { labels } from "../src/i18n";
 import { loadProgress, saveProgress } from "../src/storage";
@@ -169,7 +170,7 @@ export default function HomeScreen() {
               <Text style={styles.statLabel}>{text.streak}</Text>
               <Text style={styles.statValue}>{progress.streak}</Text>
             </View>
-            <Text style={styles.statUnit}>{text.days}</Text>
+            <Text style={styles.statUnit}>{progress.streak === 1 ? text.day : text.days}</Text>
           </View>
         </View>
 
@@ -203,7 +204,7 @@ export default function HomeScreen() {
             </View>
             <View style={styles.regionCount}>
               <Text style={styles.regionCountText}>
-                {String(getUnlockedRegionCount(progress.cauris)).padStart(2, "0")} / 14
+                {String(getUnlockedRegionCount(progress.cauris)).padStart(2, "0")} / {regions.length}
               </Text>
             </View>
           </View>
@@ -216,6 +217,14 @@ export default function HomeScreen() {
             <Text style={styles.regionCheck}>✓</Text>
           </View>
           <Text style={styles.unlockHint}>{text.unlockHint}</Text>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push("/carte")}
+            style={({ pressed }) => [styles.mapButton, pressed && styles.buttonPressed]}
+          >
+            <Text style={styles.mapButtonText}>{text.viewMap}</Text>
+            <Text style={styles.mapButtonArrow}>→</Text>
+          </Pressable>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -296,4 +305,7 @@ const styles = StyleSheet.create({
   regionCaption: { color: colors.muted, fontSize: 10, marginTop: 3 },
   regionCheck: { color: colors.green, fontWeight: "900", fontSize: 18 },
   unlockHint: { color: colors.muted, fontSize: 10, lineHeight: 15, marginTop: 10 },
+  mapButton: { minHeight: 44, flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 13, marginTop: 12, borderRadius: 13, backgroundColor: colors.white },
+  mapButtonText: { color: colors.green, fontSize: 12, fontWeight: "900" },
+  mapButtonArrow: { color: colors.green, fontSize: 19, fontWeight: "800" },
 });

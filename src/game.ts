@@ -67,6 +67,12 @@ export function getUnlockedRegionCount(cauris: number): number {
   return Math.min(regions.length, Math.floor(Math.max(0, cauris) / CAURIS_PER_REGION) + 1);
 }
 
+export function getCaurisToNextRegion(cauris: number): number | null {
+  const unlockedCount = getUnlockedRegionCount(cauris);
+  if (unlockedCount >= regions.length) return null;
+  return unlockedCount * CAURIS_PER_REGION - Math.max(0, cauris);
+}
+
 export function isRegionUnlocked(index: number, cauris: number): boolean {
   return index >= 0 && index < getUnlockedRegionCount(cauris);
 }
