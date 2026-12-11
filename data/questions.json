@@ -119,5 +119,115 @@
     "reponse": "Saloum",
     "explication": "À vérifier — Le delta du Saloum est classé à l'UNESCO.",
     "media": null
+  },
+  {
+    "id": "naissance-senghor",
+    "region": "Thiès",
+    "langue": "fr",
+    "type": "text",
+    "question": "Dans quelle ville est né Léopold Sédar Senghor ?",
+    "choix": ["Joal", "Tivaouane", "Mbour"],
+    "reponse": "Joal",
+    "explication": "À vérifier — Senghor fut le premier président du Sénégal.",
+    "media": null
+  },
+  {
+    "id": "ile-fadiouth",
+    "region": "Thiès",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quelle île est célèbre pour son sol de coquillages ?",
+    "choix": ["Fadiouth", "Gorée", "Carabane"],
+    "reponse": "Fadiouth",
+    "explication": "À vérifier — Un pont en bois la relie à Joal.",
+    "media": null
+  },
+  {
+    "id": "confrerie-tivaouane",
+    "region": "Thiès",
+    "langue": "fr",
+    "type": "text",
+    "question": "Tivaouane est un grand centre de quelle confrérie ?",
+    "choix": ["Tidjane", "Mouride", "Layène"],
+    "reponse": "Tidjane",
+    "explication": "À vérifier — La ville accueille un grand Gamou chaque année.",
+    "media": null
+  },
+  {
+    "id": "arachide-kaolack",
+    "region": "Kaolack",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quelle culture a fait la réputation du bassin autour de Kaolack ?",
+    "choix": ["Arachide", "Cacao", "Café"],
+    "reponse": "Arachide",
+    "explication": "À vérifier — La région est au cœur du bassin arachidier.",
+    "media": null
+  },
+  {
+    "id": "cercles-pierres-wanar",
+    "region": "Kaffrine",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel site de cercles de pierres se trouve dans la région ?",
+    "choix": ["Wanar", "Gorée", "Djoudj"],
+    "reponse": "Wanar",
+    "explication": "À vérifier — Les mégalithes de Sénégambie sont classés à l'UNESCO.",
+    "media": null
+  },
+  {
+    "id": "elevage-ferlo",
+    "region": "Louga",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quelle zone est connue pour l'élevage pastoral ?",
+    "choix": ["Ferlo", "Niayes", "Basse-Casamance"],
+    "reponse": "Ferlo",
+    "explication": "À vérifier — Les éleveurs s'y déplacent avec leurs troupeaux.",
+    "media": null
+  },
+  {
+    "id": "fleuve-matam",
+    "region": "Matam",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel fleuve borde la région de Matam ?",
+    "choix": ["Sénégal", "Gambie", "Saloum"],
+    "reponse": "Sénégal",
+    "explication": "À vérifier — Il marque la frontière avec la Mauritanie.",
+    "media": null
+  },
+  {
+    "id": "cascade-dindefelo",
+    "region": "Kédougou",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quelle cascade célèbre se trouve dans la région ?",
+    "choix": ["Dindéfélo", "Gouina", "Félou"],
+    "reponse": "Dindéfélo",
+    "explication": "À vérifier — C'est un site touristique très apprécié.",
+    "media": null
+  },
+  {
+    "id": "or-kedougou",
+    "region": "Kédougou",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel minerai est exploité dans la région ?",
+    "choix": ["Or", "Diamant", "Charbon"],
+    "reponse": "Or",
+    "explication": "À vérifier — L'or y est extrait par des mines et des orpailleurs.",
+    "media": null
+  },
+  {
+    "id": "kolda-fouladou",
+    "region": "Kolda",
+    "langue": "fr",
+    "type": "text",
+    "question": "Dans quelle partie de la Casamance se trouve Kolda ?",
+    "choix": ["Haute-Casamance", "Basse-Casamance", "Moyenne-Casamance"],
+    "reponse": "Haute-Casamance",
+    "explication": "À vérifier — La zone est aussi appelée Fouladou.",
+    "media": null
   }
 ]
