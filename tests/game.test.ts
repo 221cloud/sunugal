@@ -59,7 +59,7 @@ test("replay contains only failed questions", () => {
 
 test("daily completion preserves progress and records failed questions and rewards", () => {
   const daily = pool.slice(0, 5);
-  const result = completeDailyQuiz(base, daily, ["q1", "q2"], new Date(2026, 11, 12));
+  const result = completeDailyQuiz({ ...base, lastPlayedDate: "2026-12-11" }, daily, ["q1", "q2"], new Date(2026, 11, 12));
   assert.equal(result.cauris, 30);
   assert.equal(result.streak, 3);
   assert.deepEqual(result.successfulQuestionIds, ["q1", "q2"]);
