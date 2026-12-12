@@ -1,0 +1,53 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const read = (file) => fs.readFileSync(path.join(__dirname, "..", file), "utf8");
+
+test("native persistence uses AsyncStorage and contains no browser globals", () => {
+  const storage = read("src/storage.ts");
+  assert.ok(storage.includes("@react-native-async-storage/async-storage"));
+  assert.ok(storage.includes("AsyncStorage.getItem"));
+  assert.ok(storage.includes("AsyncStorage.setItem"));
+  assert.doesNotMatch(storage, /\b(window|document|navigator|localStorage)\b/);
+});
+
+test("native navigation, quiz logic, and regional map use React Native and Expo Router", () => {
+  const home = read("app/index.tsx");
+  const quiz = read("app/quiz.tsx");
+  const map = read("app/carte.tsx");
+  for (const screen of [home, quiz, map]) {
+    assert.ok(screen.includes('from "react-native"'));
+    assert.ok(screen.includes('from "expo-router"'));
+    assert.doesNotMatch(screen, /\b(window|document|navigator|localStorage)\b/);
+  }
+  assert.ok(home.includes('router.push("/quiz")'));
+  assert.ok(home.includes('router.push("/carte")'));
+  assert.ok(quiz.includes("getDailyQuestions"));
+  assert.ok(quiz.includes("shuffleChoices"));
+  assert.ok(map.includes("getUnlockedRegionCount"));
+});
+
+test("web-only document entrypoint remains isolated from native screens", () => {
+  const html = read("app/+html.tsx");
+  assert.ok(html.includes("serviceWorker"));
+  assert.ok(html.includes("useServerDocumentContext"));
+  const config = JSON.parse(read("app.json")).expo;
+  assert.equal(config.android.package, "com.sunugal.app");
+});
+
+test("Android APK release workflow signs, verifies, and publishes a stable download asset", () => {
+  const workflow = read(".github/workflows/android-apk-release.yml");
+  for (const secret of ["ANDROID_KEYSTORE_BASE64", "ANDROID_KEYSTORE_PASSWORD", "ANDROID_KEY_ALIAS", "ANDROID_KEY_PASSWORD"]) {
+    assert.ok(workflow.includes("secrets." + secret));
+  }
+  assert.ok(workflow.includes(":app:assembleRelease"));
+  assert.ok(workflow.includes("apksigner"));
+  assert.ok(workflow.includes("softprops/action-gh-release"));
+  assert.ok(workflow.includes("Sunugal.apk"));
+  const home = read("app/index.tsx");
+  assert.ok(home.includes('Platform.OS === "android"'));
+  assert.ok(home.includes("releases/latest/download/Sunugal.apk"));
+  assert.ok(home.includes("Wolof (à vérifier)"));
+});
