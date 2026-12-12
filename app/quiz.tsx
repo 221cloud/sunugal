@@ -9,6 +9,7 @@ import {
 } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { regions } from "../data/regions";
 import {
   CAURIS_PER_CORRECT_ANSWER,
   completeDailyQuiz,
@@ -17,6 +18,7 @@ import {
   getDailyQuestions,
   getLocalDateKey,
   getReplayQuestions,
+  getUnlockedRegionCount,
   shuffleChoices,
 } from "../src/game";
 import { labels } from "../src/i18n";
@@ -68,15 +70,20 @@ export default function QuizScreen() {
           setCompletedToday(true);
           return;
         }
+        const unlockedRegionNames = regions
+          .slice(0, getUnlockedRegionCount(progress.cauris))
+          .map((region) => region.name);
         const selectedQuestions = isReplay
-          ? getReplayQuestions(progress.successfulQuestionIds)
-          : getDailyQuestions(progress.seenQuestionIds);
+          ? getReplayQuestions(progress.missedQuestionIds)
+          : getDailyQuestions(progress.seenQuestionIds, new Date(), undefined, unlockedRegionNames);
         const questions = selectedQuestions.map((question) => ({
           ...question,
           choix: shuffleChoices(question.choix),
         }));
-        if (questions.length !== DAILY_QUESTION_COUNT) {
-          throw new Error("Le nombre de questions du défi quotidien est invalide.");
+        if (questions.length === 0) {
+          setSession({ progress, questions: [] });
+          setCompletedToday(isReplay);
+          return;
         }
         setSession({ progress, questions });
       })
@@ -133,6 +140,11 @@ export default function QuizScreen() {
 
   const continueQuiz = () => {
     if (!session || phase !== "review") return;
+    if (isReplay && selectedAnswer !== question?.reponse) {
+      setSelectedAnswer(null);
+      setPhase("question");
+      return;
+    }
     if (isLastQuestion) {
       finishQuiz();
       return;
@@ -279,7 +291,7 @@ export default function QuizScreen() {
           {question.choix.map((choice, index) => {
             const isSelected = selectedAnswer === choice;
             const isCorrect = choice === question.reponse;
-            const showCorrect = phase === "review" && isCorrect;
+            const showCorrect = phase === "review" && selectedAnswer === question.reponse && isCorrect;
             const showIncorrect = phase === "review" && isSelected && !isCorrect;
             return (
               <Pressable
@@ -320,12 +332,9 @@ export default function QuizScreen() {
             <Text style={styles.answerFeedback}>
               {selectedAnswer === question.reponse ? text.quizCorrect : text.quizIncorrect}
             </Text>
-            {selectedAnswer !== question.reponse && (
-              <Text style={styles.correctAnswer}>
-                {text.quizCorrectAnswer} <Text style={styles.correctAnswerValue}>{question.reponse}</Text>
-              </Text>
+            {selectedAnswer === question.reponse && (
+              <Text style={styles.explanationText}>{question.explication}</Text>
             )}
-            <Text style={styles.explanationText}>{question.explication}</Text>
           </View>
         )}
 
