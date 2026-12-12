@@ -29,7 +29,7 @@ export default function FelicitationsScreen() {
       <Text style={styles.title}>{text.congratulationsTitle}</Text>
       <Text style={styles.message}>{text.congratulationsMessage}</Text>
       <Pressable accessibilityRole="button" onPress={() => router.replace("/")} style={styles.button}>
-        <Text style={styles.buttonText}>{text.infiniteStart}</Text>
+        <Text style={styles.buttonText}>{text.quizHome}</Text>
       </Pressable>
     </SafeAreaView>
   );
