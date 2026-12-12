@@ -22,4 +22,7 @@ export interface Progress {
   language: Language;
   seenQuestionIds: string[];
   successfulQuestionIds: string[];
+  missedQuestionIds: string[];
+  dailyQuestionIds: string[];
+  congratulationsSeen: boolean;
 }
