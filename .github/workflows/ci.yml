@@ -28,3 +28,6 @@ jobs:
 
       - name: Type-check
         run: npx tsc --noEmit
+
+      - name: Export web app
+        run: npx expo export --platform web
