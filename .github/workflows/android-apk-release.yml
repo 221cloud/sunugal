@@ -92,7 +92,14 @@ jobs:
           test -n "$ANDROID_KEY_PASSWORD" || { echo "Missing ANDROID_KEY_PASSWORD repository secret"; exit 1; }
           cat > "$RUNNER_TEMP/android-signing.gradle" <<'GRADLE'
           gradle.projectsEvaluated {
+            def expectedAndroidDir = new File(System.getenv("GITHUB_WORKSPACE"), "android").canonicalFile
+            if (gradle.rootProject.projectDir.canonicalFile != expectedAndroidDir) {
+              return
+            }
             def app = gradle.rootProject.findProject(":app")
+            if (app == null) {
+              throw new GradleException("Android app project :app was not found in the main Android build")
+            }
             def android = app.extensions.getByName("android")
             def releaseSigning = android.signingConfigs.findByName("githubRelease")
             if (releaseSigning == null) {
