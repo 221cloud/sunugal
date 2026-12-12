@@ -929,5 +929,170 @@
     "reponse": "Moyenne Casamance",
     "explication": "À vérifier — Elle se situe entre la Basse et la Haute-Casamance.",
     "media": null
+  },
+  {
+    "id": "louga-departement-kebemer",
+    "region": "Louga",
+    "langue": "fr",
+    "type": "text",
+    "question": "Lequel de ces départements appartient à la région de Louga ?",
+    "choix": [
+      "Kébémer",
+      "Podor",
+      "Dagana"
+    ],
+    "reponse": "Kébémer",
+    "explication": "À vérifier — Louga compte trois départements : Louga, Kébémer et Linguère.",
+    "media": null
+  },
+  {
+    "id": "louga-lac-guiers-keur-momar-sarr",
+    "region": "Louga",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel lac alimente en eau potable plusieurs villages autour de Keur Momar Sarr ?",
+    "choix": [
+      "Lac de Guiers",
+      "Lac Retba",
+      "Lac Tanma"
+    ],
+    "reponse": "Lac de Guiers",
+    "explication": "À vérifier — Il est une grande réserve d'eau douce du nord.",
+    "media": null
+  },
+  {
+    "id": "louga-creation-1976",
+    "region": "Louga",
+    "langue": "fr",
+    "type": "text",
+    "question": "La région de Louga fête ses 50 ans en 2026. En quelle année a-t-elle été créée ?",
+    "choix": [
+      "1976",
+      "1960",
+      "1984"
+    ],
+    "reponse": "1976",
+    "explication": "À vérifier — Les festivités du cinquantenaire ont lieu dans ses trois départements.",
+    "media": null
+  },
+  {
+    "id": "louga-departement-plus-peuple",
+    "region": "Louga",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel département est le plus peuplé de la région de Louga ?",
+    "choix": [
+      "Louga",
+      "Kébémer",
+      "Linguère"
+    ],
+    "reponse": "Louga",
+    "explication": "À vérifier — Le recensement de 2023 le place en tête.",
+    "media": null
+  },
+  {
+    "id": "matam-creation-2002",
+    "region": "Matam",
+    "langue": "fr",
+    "type": "text",
+    "question": "En quelle année la région de Matam a-t-elle été créée ?",
+    "choix": [
+      "2002",
+      "1984",
+      "2008"
+    ],
+    "reponse": "2002",
+    "explication": "À vérifier — Elle compte trois départements : Matam, Kanel et Ranérou Ferlo.",
+    "media": null
+  },
+  {
+    "id": "matam-hopital-regional-ourossogui",
+    "region": "Matam",
+    "langue": "fr",
+    "type": "text",
+    "question": "Dans quelle ville se trouve l'hôpital régional de Matam ?",
+    "choix": [
+      "Ourossogui",
+      "Kanel",
+      "Ranérou"
+    ],
+    "reponse": "Ourossogui",
+    "explication": "À vérifier — Ourossogui est une ville importante de la région.",
+    "media": null
+  },
+  {
+    "id": "matam-phosphate-hamady-hounare",
+    "region": "Matam",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel minerai est exploité à Hamady Hounaré, près de Kanel ?",
+    "choix": [
+      "Phosphate",
+      "Or",
+      "Sel"
+    ],
+    "reponse": "Phosphate",
+    "explication": "À vérifier — Le phosphate de Matam est exploité depuis les années 2010.",
+    "media": null
+  },
+  {
+    "id": "matam-departement-ranerou-ferlo",
+    "region": "Matam",
+    "langue": "fr",
+    "type": "text",
+    "question": "Lequel de ces départements appartient à la région de Matam ?",
+    "choix": [
+      "Ranérou Ferlo",
+      "Podor",
+      "Bakel"
+    ],
+    "reponse": "Ranérou Ferlo",
+    "explication": "À vérifier — Ranérou Ferlo est un grand département d'élevage.",
+    "media": null
+  },
+  {
+    "id": "tambacounda-region-plus-vaste",
+    "region": "Tambacounda",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quelle est la région la plus vaste du Sénégal ?",
+    "choix": [
+      "Tambacounda",
+      "Matam",
+      "Kolda"
+    ],
+    "reponse": "Tambacounda",
+    "explication": "À vérifier — Elle représente plus du cinquième du territoire.",
+    "media": null
+  },
+  {
+    "id": "tambacounda-departement-bakel",
+    "region": "Tambacounda",
+    "langue": "fr",
+    "type": "text",
+    "question": "Lequel de ces départements appartient à la région de Tambacounda ?",
+    "choix": [
+      "Bakel",
+      "Kanel",
+      "Linguère"
+    ],
+    "reponse": "Bakel",
+    "explication": "À vérifier — Tambacounda compte quatre départements : Bakel, Goudiry, Koumpentoum et Tambacounda.",
+    "media": null
+  },
+  {
+    "id": "tambacounda-frontiere-mali",
+    "region": "Tambacounda",
+    "langue": "fr",
+    "type": "text",
+    "question": "Avec quel pays la région de Tambacounda a-t-elle une frontière ?",
+    "choix": [
+      "Mali",
+      "Burkina Faso",
+      "Niger"
+    ],
+    "reponse": "Mali",
+    "explication": "À vérifier — La région est un carrefour entre le Mali, la Gambie et la Guinée.",
+    "media": null
   }
 ]
