@@ -18,21 +18,11 @@ export function shuffleChoices<T>(choices: T[], random = Math.random): T[] {
 }
 
 export function getReplayQuestions(
-  successfulQuestionIds: string[],
-  count = DAILY_QUESTION_COUNT,
+  missedQuestionIds: string[],
   pool: Question[] = questions,
 ): Question[] {
-  if (!Number.isInteger(count) || count < 1 || pool.length < count) {
-    throw new Error("Le nombre de questions à rejouer est invalide.");
-  }
-
-  const successful = new Set(successfulQuestionIds);
-  const notYetSuccessful = pool.filter((question) => !successful.has(question.id));
-  const mastered = pool.filter((question) => successful.has(question.id));
-  return [
-    ...shuffleChoices(notYetSuccessful),
-    ...shuffleChoices(mastered),
-  ].slice(0, count);
+  const missed = new Set(missedQuestionIds);
+  return shuffleChoices(pool.filter((question) => missed.has(question.id)));
 }
 
 export function getLocalDateKey(date = new Date()): string {
@@ -67,15 +57,14 @@ export function getDailyQuestions(
   seenQuestionIds: string[] = [],
   date = new Date(),
   pool: Question[] = questions,
+  unlockedRegions: string[] = regions.map((region) => region.name),
 ): Question[] {
-  if (pool.length < DAILY_QUESTION_COUNT) {
-    throw new Error(`Le quiz quotidien nécessite au moins ${DAILY_QUESTION_COUNT} questions.`);
-  }
-
+  const eligible = pool.filter((question) => unlockedRegions.includes(question.region));
+  if (eligible.length === 0) return [];
   const seen = new Set(seenQuestionIds);
-  const freshFirst = shuffleForDay(pool.filter((question) => !seen.has(question.id)), date);
-  const remaining = pool.filter((question) => !freshFirst.some((item) => item.id === question.id));
-  return [...freshFirst, ...shuffleForDay(remaining, date)].slice(0, DAILY_QUESTION_COUNT);
+  const freshFirst = shuffleForDay(eligible.filter((question) => !seen.has(question.id)), date);
+  const remaining = shuffleForDay(eligible.filter((question) => seen.has(question.id)), date);
+  return [...freshFirst, ...remaining].slice(0, DAILY_QUESTION_COUNT);
 }
 
 export function getNextQuestionHistory(progress: Progress, dailyQuestions: Question[]): string[] {
@@ -146,6 +135,10 @@ export function completeDailyQuiz(
     lastScoreDate: dateKey,
     seenQuestionIds: getNextQuestionHistory(progress, dailyQuestions),
     successfulQuestionIds,
+    dailyQuestionIds: dailyQuestions.map((question) => question.id),
+    missedQuestionIds: dailyQuestions
+      .map((question) => question.id)
+      .filter((id) => !correctQuestionIds.includes(id)),
   };
 }
 
@@ -169,5 +162,6 @@ export function completeReplayQuiz(
     ...progress,
     cauris: progress.cauris + newlySuccessful.length * CAURIS_PER_CORRECT_ANSWER,
     successfulQuestionIds: [...progress.successfulQuestionIds, ...newlySuccessful],
+    missedQuestionIds: progress.missedQuestionIds.filter((id) => !newlySuccessful.includes(id)),
   };
 }
