@@ -10,7 +10,7 @@ const pool = Array.from({ length: 7 }, (_, index) => ({
   question: `Question ${index + 1}`, choix: ["A", "B"], reponse: "A",
   explication: "Explication", media: null,
 }));
-const regions = Array.from({ length: 14 }, (_, index) => ({ id: String(index), name: `Region ${index + 1}` }));
+const regions = Array.from({ length: 14 }, (_, index) => ({ id: String(index), name: index === 0 ? "Dakar" : `Region ${index + 1}` }));
 const filename = path.resolve(__dirname, "../src/game.ts");
 const source = fs.readFileSync(filename, "utf8");
 const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText;
