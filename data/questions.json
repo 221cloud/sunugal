@@ -5,7 +5,12 @@
     "langue": "fr",
     "type": "text",
     "question": "Dans quelle ville se trouve le Monument de la Renaissance africaine ?",
-    "choix": ["Dakar", "Thiès", "Saint-Louis", "Ziguinchor"],
+    "choix": [
+      "Dakar",
+      "Thiès",
+      "Saint-Louis",
+      "Ziguinchor"
+    ],
     "reponse": "Dakar",
     "explication": "À vérifier — Le Monument de la Renaissance africaine se trouve à Dakar, sur la colline des Mamelles.",
     "media": null
@@ -16,7 +21,11 @@
     "langue": "fr",
     "type": "text",
     "question": "Que veut dire « Jërëjëf » ?",
-    "choix": ["Merci", "Bonjour", "Au revoir"],
+    "choix": [
+      "Merci",
+      "Bonjour",
+      "Au revoir"
+    ],
     "reponse": "Merci",
     "explication": "À vérifier — C'est un remerciement en wolof.",
     "media": null
@@ -27,7 +36,11 @@
     "langue": "fr",
     "type": "text",
     "question": "Quelle île abrite la Maison des Esclaves ?",
-    "choix": ["Gorée", "Ngor", "Carabane"],
+    "choix": [
+      "Gorée",
+      "Ngor",
+      "Carabane"
+    ],
     "reponse": "Gorée",
     "explication": "À vérifier — Gorée est inscrite au patrimoine mondial de l'UNESCO.",
     "media": null
@@ -38,7 +51,11 @@
     "langue": "fr",
     "type": "text",
     "question": "Quel est le plat à base de riz et de poisson ?",
-    "choix": ["Thiéboudienne", "Yassa", "Mafé"],
+    "choix": [
+      "Thiéboudienne",
+      "Yassa",
+      "Mafé"
+    ],
     "reponse": "Thiéboudienne",
     "explication": "À vérifier — « Ceeb u jën » signifie riz au poisson.",
     "media": null
@@ -49,7 +66,11 @@
     "langue": "fr",
     "type": "text",
     "question": "Quel lac est célèbre pour sa couleur rose ?",
-    "choix": ["Lac Retba", "Lac de Guiers", "Lac Tanma"],
+    "choix": [
+      "Lac Retba",
+      "Lac de Guiers",
+      "Lac Tanma"
+    ],
     "reponse": "Lac Retba",
     "explication": "À vérifier — Sa couleur vient de micro-organismes adaptés au sel.",
     "media": null
@@ -60,7 +81,11 @@
     "langue": "fr",
     "type": "text",
     "question": "Quel pont célèbre mène à l'île de Saint-Louis ?",
-    "choix": ["Faidherbe", "Émile Badiane", "Sénégambie"],
+    "choix": [
+      "Faidherbe",
+      "Émile Badiane",
+      "Sénégambie"
+    ],
     "reponse": "Faidherbe",
     "explication": "À vérifier — Le pont Faidherbe est un symbole de la ville.",
     "media": null
@@ -71,7 +96,11 @@
     "langue": "fr",
     "type": "text",
     "question": "Quel parc est réputé pour ses oiseaux migrateurs ?",
-    "choix": ["Djoudj", "Niokolo-Koba", "Basse-Casamance"],
+    "choix": [
+      "Djoudj",
+      "Niokolo-Koba",
+      "Basse-Casamance"
+    ],
     "reponse": "Djoudj",
     "explication": "À vérifier — Le Djoudj accueille de nombreux pélicans.",
     "media": null
@@ -82,7 +111,11 @@
     "langue": "fr",
     "type": "text",
     "question": "Dans quelle ville se trouve la grande mosquée mouride ?",
-    "choix": ["Touba", "Tivaouane", "Mbacké"],
+    "choix": [
+      "Touba",
+      "Tivaouane",
+      "Mbacké"
+    ],
     "reponse": "Touba",
     "explication": "À vérifier — Touba est la ville sainte du mouridisme.",
     "media": null
@@ -93,7 +126,11 @@
     "langue": "fr",
     "type": "text",
     "question": "Quel fleuve traverse Ziguinchor ?",
-    "choix": ["Casamance", "Gambie", "Saloum"],
+    "choix": [
+      "Casamance",
+      "Gambie",
+      "Saloum"
+    ],
     "reponse": "Casamance",
     "explication": "À vérifier — Le fleuve a donné son nom à la Casamance.",
     "media": null
@@ -104,7 +141,11 @@
     "langue": "fr",
     "type": "text",
     "question": "Quel grand parc national se trouve dans l'est du pays ?",
-    "choix": ["Niokolo-Koba", "Djoudj", "Langue de Barbarie"],
+    "choix": [
+      "Niokolo-Koba",
+      "Djoudj",
+      "Langue de Barbarie"
+    ],
     "reponse": "Niokolo-Koba",
     "explication": "À vérifier — Il abrite une faune très variée.",
     "media": null
@@ -115,7 +156,11 @@
     "langue": "fr",
     "type": "text",
     "question": "Quel delta est connu pour ses mangroves ?",
-    "choix": ["Saloum", "Niger", "Volta"],
+    "choix": [
+      "Saloum",
+      "Niger",
+      "Volta"
+    ],
     "reponse": "Saloum",
     "explication": "À vérifier — Le delta du Saloum est classé à l'UNESCO.",
     "media": null
@@ -126,7 +171,11 @@
     "langue": "fr",
     "type": "text",
     "question": "Dans quelle ville est né Léopold Sédar Senghor ?",
-    "choix": ["Joal", "Tivaouane", "Mbour"],
+    "choix": [
+      "Joal",
+      "Tivaouane",
+      "Mbour"
+    ],
     "reponse": "Joal",
     "explication": "À vérifier — Senghor fut le premier président du Sénégal.",
     "media": null
@@ -137,7 +186,11 @@
     "langue": "fr",
     "type": "text",
     "question": "Quelle île est célèbre pour son sol de coquillages ?",
-    "choix": ["Fadiouth", "Gorée", "Carabane"],
+    "choix": [
+      "Fadiouth",
+      "Gorée",
+      "Carabane"
+    ],
     "reponse": "Fadiouth",
     "explication": "À vérifier — Un pont en bois la relie à Joal.",
     "media": null
@@ -148,7 +201,11 @@
     "langue": "fr",
     "type": "text",
     "question": "Tivaouane est un grand centre de quelle confrérie ?",
-    "choix": ["Tidjane", "Mouride", "Layène"],
+    "choix": [
+      "Tidjane",
+      "Mouride",
+      "Layène"
+    ],
     "reponse": "Tidjane",
     "explication": "À vérifier — La ville accueille un grand Gamou chaque année.",
     "media": null
@@ -159,7 +216,11 @@
     "langue": "fr",
     "type": "text",
     "question": "Quelle culture a fait la réputation du bassin autour de Kaolack ?",
-    "choix": ["Arachide", "Cacao", "Café"],
+    "choix": [
+      "Arachide",
+      "Cacao",
+      "Café"
+    ],
     "reponse": "Arachide",
     "explication": "À vérifier — La région est au cœur du bassin arachidier.",
     "media": null
@@ -170,7 +231,11 @@
     "langue": "fr",
     "type": "text",
     "question": "Quel site de cercles de pierres se trouve dans la région ?",
-    "choix": ["Wanar", "Gorée", "Djoudj"],
+    "choix": [
+      "Wanar",
+      "Gorée",
+      "Djoudj"
+    ],
     "reponse": "Wanar",
     "explication": "À vérifier — Les mégalithes de Sénégambie sont classés à l'UNESCO.",
     "media": null
@@ -181,7 +246,11 @@
     "langue": "fr",
     "type": "text",
     "question": "Quelle zone est connue pour l'élevage pastoral ?",
-    "choix": ["Ferlo", "Niayes", "Basse-Casamance"],
+    "choix": [
+      "Ferlo",
+      "Niayes",
+      "Basse-Casamance"
+    ],
     "reponse": "Ferlo",
     "explication": "À vérifier — Les éleveurs s'y déplacent avec leurs troupeaux.",
     "media": null
@@ -192,7 +261,11 @@
     "langue": "fr",
     "type": "text",
     "question": "Quel fleuve borde la région de Matam ?",
-    "choix": ["Sénégal", "Gambie", "Saloum"],
+    "choix": [
+      "Sénégal",
+      "Gambie",
+      "Saloum"
+    ],
     "reponse": "Sénégal",
     "explication": "À vérifier — Il marque la frontière avec la Mauritanie.",
     "media": null
@@ -203,7 +276,11 @@
     "langue": "fr",
     "type": "text",
     "question": "Quelle cascade célèbre se trouve dans la région ?",
-    "choix": ["Dindéfélo", "Gouina", "Félou"],
+    "choix": [
+      "Dindéfélo",
+      "Gouina",
+      "Félou"
+    ],
     "reponse": "Dindéfélo",
     "explication": "À vérifier — C'est un site touristique très apprécié.",
     "media": null
@@ -214,7 +291,11 @@
     "langue": "fr",
     "type": "text",
     "question": "Quel minerai est exploité dans la région ?",
-    "choix": ["Or", "Diamant", "Charbon"],
+    "choix": [
+      "Or",
+      "Diamant",
+      "Charbon"
+    ],
     "reponse": "Or",
     "explication": "À vérifier — L'or y est extrait par des mines et des orpailleurs.",
     "media": null
@@ -225,9 +306,268 @@
     "langue": "fr",
     "type": "text",
     "question": "Dans quelle partie de la Casamance se trouve Kolda ?",
-    "choix": ["Haute-Casamance", "Basse-Casamance", "Moyenne-Casamance"],
+    "choix": [
+      "Haute-Casamance",
+      "Basse-Casamance",
+      "Moyenne-Casamance"
+    ],
     "reponse": "Haute-Casamance",
     "explication": "À vérifier — La zone est aussi appelée Fouladou.",
+    "media": null
+  },
+  {
+    "id": "dakar-point-ouest-afrique",
+    "region": "Dakar",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel point de Dakar est le plus à l'ouest de l'Afrique continentale ?",
+    "choix": [
+      "Pointe des Almadies",
+      "Pointe de Fann",
+      "Cap Manuel"
+    ],
+    "reponse": "Pointe des Almadies",
+    "explication": "À vérifier — La presqu'île du Cap-Vert avance dans l'Atlantique.",
+    "media": null
+  },
+  {
+    "id": "dakar-musee-civilisations-noires",
+    "region": "Dakar",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel musée dakarois est consacré aux civilisations noires ?",
+    "choix": [
+      "Musée des Civilisations noires",
+      "Musée Théodore Monod",
+      "Musée de la Femme"
+    ],
+    "reponse": "Musée des Civilisations noires",
+    "explication": "À vérifier — Il a ouvert ses portes en 2018.",
+    "media": null
+  },
+  {
+    "id": "dakar-biennale-art",
+    "region": "Dakar",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quelle biennale d'art contemporain se tient à Dakar ?",
+    "choix": [
+      "Dak'Art",
+      "Fespaco",
+      "Biennale de Venise"
+    ],
+    "reponse": "Dak'Art",
+    "explication": "À vérifier — Elle réunit des artistes de toute l'Afrique et de la diaspora.",
+    "media": null
+  },
+  {
+    "id": "saint-louis-festival-musique",
+    "region": "Saint-Louis",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel festival de musique est célèbre à Saint-Louis ?",
+    "choix": [
+      "Festival de jazz",
+      "Fespaco",
+      "Dak'Art"
+    ],
+    "reponse": "Festival de jazz",
+    "explication": "À vérifier — Saint-Louis est une ville de musique, notamment de jazz.",
+    "media": null
+  },
+  {
+    "id": "saint-louis-langue-barbarie",
+    "region": "Saint-Louis",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quelle bande de sable sépare le fleuve de l'océan ?",
+    "choix": [
+      "Langue de Barbarie",
+      "Pointe de Sangomar",
+      "Cap Skirring"
+    ],
+    "reponse": "Langue de Barbarie",
+    "explication": "À vérifier — Elle est située à l'embouchure du fleuve Sénégal.",
+    "media": null
+  },
+  {
+    "id": "saint-louis-guet-ndar",
+    "region": "Saint-Louis",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel quartier de pêcheurs est connu pour ses pirogues colorées ?",
+    "choix": [
+      "Guet Ndar",
+      "Sor",
+      "Hydrobase"
+    ],
+    "reponse": "Guet Ndar",
+    "explication": "À vérifier — Les pêcheurs y partent en mer sur de grandes pirogues.",
+    "media": null
+  },
+  {
+    "id": "thies-cite-rail",
+    "region": "Thiès",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel surnom est donné à la ville de Thiès ?",
+    "choix": [
+      "Cité du rail",
+      "Ville sainte",
+      "Perle du Sine"
+    ],
+    "reponse": "Cité du rail",
+    "explication": "À vérifier — Thiès est un grand nœud ferroviaire.",
+    "media": null
+  },
+  {
+    "id": "thies-saly-petite-cote",
+    "region": "Thiès",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quelle station balnéaire de la Petite-Côte se trouve dans la région de Thiès ?",
+    "choix": [
+      "Saly",
+      "Cap Skirring",
+      "Saint-Louis"
+    ],
+    "reponse": "Saly",
+    "explication": "À vérifier — Elle est située près de Mbour.",
+    "media": null
+  },
+  {
+    "id": "thies-manufacture-tapisserie",
+    "region": "Thiès",
+    "langue": "fr",
+    "type": "text",
+    "question": "Dans quelle ville se trouve la manufacture sénégalaise de tapisserie ?",
+    "choix": [
+      "Thiès",
+      "Kaolack",
+      "Louga"
+    ],
+    "reponse": "Thiès",
+    "explication": "À vérifier — Elle est liée aux arts décoratifs sénégalais.",
+    "media": null
+  },
+  {
+    "id": "ziguinchor-comptoir-portugais",
+    "region": "Ziguinchor",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel pays européen a fondé le comptoir de Ziguinchor ?",
+    "choix": [
+      "Portugal",
+      "Angleterre",
+      "Danemark"
+    ],
+    "reponse": "Portugal",
+    "explication": "À vérifier — Les Portugais s'y sont installés avant la colonisation française.",
+    "media": null
+  },
+  {
+    "id": "ziguinchor-ethnie-basse-casamance",
+    "region": "Ziguinchor",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quelle ethnie est très présente en Basse-Casamance ?",
+    "choix": [
+      "Diola",
+      "Sérère",
+      "Peul"
+    ],
+    "reponse": "Diola",
+    "explication": "À vérifier — Les Diola sont nombreux autour de Ziguinchor.",
+    "media": null
+  },
+  {
+    "id": "ziguinchor-cap-skirring",
+    "region": "Ziguinchor",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quelle station balnéaire de Basse-Casamance est célèbre pour ses plages ?",
+    "choix": [
+      "Cap Skirring",
+      "Saly",
+      "Popenguine"
+    ],
+    "reponse": "Cap Skirring",
+    "explication": "À vérifier — Elle attire de nombreux visiteurs.",
+    "media": null
+  },
+  {
+    "id": "ziguinchor-noix-cajou",
+    "region": "Ziguinchor",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quelle noix est largement cultivée en Casamance ?",
+    "choix": [
+      "Noix de cajou",
+      "Noix de coco",
+      "Noix de cola"
+    ],
+    "reponse": "Noix de cajou",
+    "explication": "À vérifier — La Casamance est une région de production d'anacardes.",
+    "media": null
+  },
+  {
+    "id": "kaolack-fleuve-saloum",
+    "region": "Kaolack",
+    "langue": "fr",
+    "type": "text",
+    "question": "Sur quel fleuve se trouve Kaolack ?",
+    "choix": [
+      "Saloum",
+      "Sénégal",
+      "Gambie"
+    ],
+    "reponse": "Saloum",
+    "explication": "À vérifier — Kaolack est un port sur le Saloum.",
+    "media": null
+  },
+  {
+    "id": "kaolack-medina-baye",
+    "region": "Kaolack",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel quartier de Kaolack est un grand centre religieux tidjane ?",
+    "choix": [
+      "Médina Baye",
+      "Touba",
+      "Tivaouane"
+    ],
+    "reponse": "Médina Baye",
+    "explication": "À vérifier — De nombreux pèlerins s'y rendent.",
+    "media": null
+  },
+  {
+    "id": "kaolack-fondateur-medina-baye",
+    "region": "Kaolack",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel chef religieux a fondé Médina Baye ?",
+    "choix": [
+      "Cheikh Ibrahima Niass",
+      "Cheikh Ahmadou Bamba",
+      "El Hadj Malick Sy"
+    ],
+    "reponse": "Cheikh Ibrahima Niass",
+    "explication": "À vérifier — Il est connu sous le nom de Baye Niass.",
+    "media": null
+  },
+  {
+    "id": "kaolack-extraction-sel",
+    "region": "Kaolack",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel produit est extrait dans la région de Kaolack ?",
+    "choix": [
+      "Sel",
+      "Or",
+      "Phosphate"
+    ],
+    "reponse": "Sel",
+    "explication": "À vérifier — Les salines y sont nombreuses.",
     "media": null
   }
 ]
