@@ -67,6 +67,12 @@ test("replay removes found questions and never awards a question twice", () => {
   assert.equal(game.completeReplayQuiz(result, ["q2"]).cauris, 30);
 });
 
+test("replay clears a previously mastered question without awarding it twice", () => {
+  const result = game.completeReplayQuiz({ ...base, missedQuestionIds: ["q1"] }, ["q1"]);
+  assert.equal(result.cauris, 20);
+  assert.deepEqual(result.missedQuestionIds, []);
+});
+
 test("region thresholds unlock one additional region per fifty cauris", () => {
   assert.equal(game.getUnlockedRegionCount(0), 1);
   assert.equal(game.getUnlockedRegionCount(49), 1);
