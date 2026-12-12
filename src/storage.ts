@@ -12,6 +12,9 @@ export const initialProgress: Progress = {
   language: "fr",
   seenQuestionIds: [],
   successfulQuestionIds: [],
+  missedQuestionIds: [],
+  dailyQuestionIds: [],
+  congratulationsSeen: false,
 };
 
 export async function loadProgress(): Promise<Progress> {
@@ -26,6 +29,9 @@ export async function loadProgress(): Promise<Progress> {
   const lastScore = value.lastScore ?? null;
   const lastScoreDate = value.lastScoreDate ?? null;
   const successfulQuestionIds = value.successfulQuestionIds ?? [];
+  const missedQuestionIds = value.missedQuestionIds ?? [];
+  const dailyQuestionIds = value.dailyQuestionIds ?? [];
+  const congratulationsSeen = value.congratulationsSeen ?? false;
   if (
     !Number.isInteger(value.cauris) ||
     (value.cauris ?? -1) < 0 ||
@@ -39,11 +45,32 @@ export async function loadProgress(): Promise<Progress> {
     !Array.isArray(value.seenQuestionIds) ||
     !value.seenQuestionIds.every((id) => typeof id === "string") ||
     !Array.isArray(successfulQuestionIds) ||
-    !successfulQuestionIds.every((id) => typeof id === "string")
+    !successfulQuestionIds.every((id) => typeof id === "string") ||
+    !Array.isArray(missedQuestionIds) ||
+    !missedQuestionIds.every((id) => typeof id === "string") ||
+    !Array.isArray(dailyQuestionIds) ||
+    !dailyQuestionIds.every((id) => typeof id === "string") ||
+    typeof congratulationsSeen !== "boolean"
   ) {
     throw new Error("Les données locales de Sunugal sont invalides.");
   }
-  return { ...value, lastScore, lastScoreDate, successfulQuestionIds } as Progress;
+  const migrated: Progress = {
+    ...value,
+    lastScore,
+    lastScoreDate,
+    successfulQuestionIds,
+    missedQuestionIds,
+    dailyQuestionIds,
+    congratulationsSeen,
+  } as Progress;
+  if (
+    value.missedQuestionIds === undefined ||
+    value.dailyQuestionIds === undefined ||
+    value.congratulationsSeen === undefined
+  ) {
+    await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+  }
+  return migrated;
 }
 
 export async function saveProgress(progress: Progress): Promise<void> {
