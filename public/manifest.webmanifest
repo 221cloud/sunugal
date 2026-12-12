@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Sunugal",
+  "short_name": "Sunugal",
+  "description": "Le jeu quotidien pour découvrir le Sénégal.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F3E9",
+  "theme_color": "#087B5D",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

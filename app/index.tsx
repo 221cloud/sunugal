@@ -5,6 +5,7 @@ import { useFocusEffect, useRouter } from "expo-router";
 import {
   ActivityIndicator,
   Alert,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -46,6 +47,7 @@ export default function HomeScreen() {
   const router = useRouter();
   const [progress, setProgress] = useState<Progress | null>(null);
   const [loadError, setLoadError] = useState(false);
+  const [showInstallGuide, setShowInstallGuide] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -200,6 +202,30 @@ export default function HomeScreen() {
           <Text style={styles.buttonArrow}>→</Text>
         </Pressable>
         <Text style={styles.rewardHint}>{doneToday ? text.tomorrow : text.rewardHint}</Text>
+        {Platform.OS === "web" && (
+          <View style={styles.installCard}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityState={{ expanded: showInstallGuide }}
+              onPress={() => setShowInstallGuide((visible) => !visible)}
+              style={({ pressed }) => [styles.installToggle, pressed && styles.buttonPressed]}
+            >
+              <Text style={styles.installLink}>↓ Installer l'application</Text>
+              <Text style={styles.installToggleIcon}>{showInstallGuide ? "−" : "+"}</Text>
+            </Pressable>
+            {showInstallGuide && (
+              <View style={styles.installInstructions}>
+                <Text style={styles.installHeading}>iPhone</Text>
+                <Text style={styles.installText}>Safari : Partager → « Sur l’écran d’accueil » → Ajouter.</Text>
+                <Text style={styles.installHeading}>Android</Text>
+                <Text style={styles.installText}>Chrome : menu ⋮ → « Installer l’application » ou « Ajouter à l’écran d’accueil ».</Text>
+                <Text style={styles.installHeading}>Wolof (à vérifier)</Text>
+                <Text style={styles.installText}>iPhone : Ubbil Sunugal ci Safari, cuqal « Partager », tànnal « Sur l’écran d’accueil », topp ci « Ajouter ».</Text>
+                <Text style={styles.installText}>Android : Ubbil Sunugal ci Chrome, cuqal menu ⋮, tànnal « Installer l’application » walla « Ajouter à l’écran d’accueil ».</Text>
+              </View>
+            )}
+          </View>
+        )}
         {getUnlockedRegionCount(progress.cauris) === regions.length && !doneToday && (
           <Pressable
             accessibilityRole="button"
@@ -326,6 +352,13 @@ const styles = StyleSheet.create({
   playButtonText: { color: colors.white, fontSize: 15, fontWeight: "900", flex: 1 },
   buttonArrow: { color: colors.lime, fontSize: 22, fontWeight: "700" },
   rewardHint: { color: colors.muted, fontSize: 10, textAlign: "center", marginTop: 9 },
+  installCard: { marginTop: 12, paddingHorizontal: 13, paddingVertical: 10, borderRadius: 14, backgroundColor: "#ECEFE4" },
+  installToggle: { minHeight: 28, flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  installLink: { color: colors.green, fontSize: 11, fontWeight: "900" },
+  installToggleIcon: { color: colors.green, fontSize: 18, fontWeight: "900" },
+  installInstructions: { borderTopWidth: 1, borderTopColor: "#DDE3D7", marginTop: 8, paddingTop: 9, gap: 4 },
+  installHeading: { color: colors.ink, fontSize: 10, fontWeight: "900", marginTop: 5 },
+  installText: { color: colors.muted, fontSize: 10, lineHeight: 15 },
   replayButton: { minHeight: 62, flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 14, marginTop: 12, borderRadius: 16, backgroundColor: colors.white },
   replayIcon: { color: colors.green, fontSize: 25, fontWeight: "800" },
   replayCopy: { flex: 1 },
