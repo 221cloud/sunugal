@@ -200,7 +200,7 @@ export default function HomeScreen() {
           <Text style={styles.buttonArrow}>→</Text>
         </Pressable>
         <Text style={styles.rewardHint}>{doneToday ? text.tomorrow : text.rewardHint}</Text>
-        {getUnlockedRegionCount(progress.cauris) === regions.length && (
+        {getUnlockedRegionCount(progress.cauris) === regions.length && !doneToday && (
           <Pressable
             accessibilityRole="button"
             onPress={() => router.push({ pathname: "/quiz", params: { mode: "infinite" } })}
