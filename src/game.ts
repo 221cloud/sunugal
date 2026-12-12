@@ -162,6 +162,6 @@ export function completeReplayQuiz(
     ...progress,
     cauris: progress.cauris + newlySuccessful.length * CAURIS_PER_CORRECT_ANSWER,
     successfulQuestionIds: [...progress.successfulQuestionIds, ...newlySuccessful],
-    missedQuestionIds: progress.missedQuestionIds.filter((id) => !newlySuccessful.includes(id)),
+    missedQuestionIds: progress.missedQuestionIds.filter((id) => !correctQuestionIds.includes(id)),
   };
 }
