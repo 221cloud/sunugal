@@ -195,7 +195,7 @@ export default function HomeScreen() {
           <Text style={styles.buttonArrow}>→</Text>
         </Pressable>
         <Text style={styles.rewardHint}>{doneToday ? text.tomorrow : text.rewardHint}</Text>
-        {doneToday && (
+        {doneToday && progress.missedQuestionIds.length > 0 && (
           <Pressable
             accessibilityRole="button"
             onPress={() => router.push({ pathname: "/quiz", params: { mode: "replay" } })}
