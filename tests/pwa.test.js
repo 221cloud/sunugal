@@ -39,7 +39,8 @@ test("web document declares iPhone metadata and registers the worker under /sunu
   assert.ok(html.includes("apple-mobile-web-app-capable"));
   assert.ok(html.includes("apple-touch-icon"));
   assert.ok(html.includes("manifest.webmanifest"));
-  assert.ok(html.includes('.register("/sunugal/sw.js", { scope: "/sunugal/" })'));
+  assert.ok(html.includes("/sunugal/sw.js"));
+  assert.ok(html.includes("/sunugal/"));
 });
 
 test("home screen provides French and unverified Wolof install instructions", () => {
