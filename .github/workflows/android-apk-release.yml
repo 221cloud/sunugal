@@ -91,25 +91,23 @@ jobs:
           test -n "$ANDROID_KEY_ALIAS" || { echo "Missing ANDROID_KEY_ALIAS repository secret"; exit 1; }
           test -n "$ANDROID_KEY_PASSWORD" || { echo "Missing ANDROID_KEY_PASSWORD repository secret"; exit 1; }
           cat > "$RUNNER_TEMP/android-signing.gradle" <<'GRADLE'
-          gradle.projectsEvaluated {
-            def expectedAndroidDir = new File(System.getenv("GITHUB_WORKSPACE"), "android").canonicalFile
-            if (gradle.rootProject.projectDir.canonicalFile != expectedAndroidDir) {
+          def expectedAndroidDir = new File(System.getenv("GITHUB_WORKSPACE"), "android").canonicalFile
+          gradle.beforeProject { project ->
+            if (project.path != ":app" || project.rootProject.projectDir.canonicalFile != expectedAndroidDir) {
               return
             }
-            def app = gradle.rootProject.findProject(":app")
-            if (app == null) {
-              throw new GradleException("Android app project :app was not found in the main Android build")
+            project.plugins.withId("com.android.application") {
+              def android = project.extensions.getByName("android")
+              def releaseSigning = android.signingConfigs.findByName("githubRelease")
+              if (releaseSigning == null) {
+                releaseSigning = android.signingConfigs.create("githubRelease")
+              }
+              releaseSigning.storeFile = new File(System.getenv("ANDROID_KEYSTORE_PATH"))
+              releaseSigning.storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+              releaseSigning.keyAlias = System.getenv("ANDROID_KEY_ALIAS")
+              releaseSigning.keyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+              android.buildTypes.getByName("release").signingConfig = releaseSigning
             }
-            def android = app.extensions.getByName("android")
-            def releaseSigning = android.signingConfigs.findByName("githubRelease")
-            if (releaseSigning == null) {
-              releaseSigning = android.signingConfigs.create("githubRelease")
-            }
-            releaseSigning.storeFile = new File(System.getenv("ANDROID_KEYSTORE_PATH"))
-            releaseSigning.storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
-            releaseSigning.keyAlias = System.getenv("ANDROID_KEY_ALIAS")
-            releaseSigning.keyPassword = System.getenv("ANDROID_KEY_PASSWORD")
-            android.buildTypes.getByName("release").signingConfig = releaseSigning
           }
           GRADLE
 
