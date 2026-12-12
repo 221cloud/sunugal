@@ -19,7 +19,7 @@ loaded.filename = filename;
 loaded.paths = Module._nodeModulePaths(path.dirname(filename));
 const nativeRequire = loaded.require.bind(loaded);
 loaded.require = (specifier) => {
-  if (specifier === "../data/questions") return pool;
+  if (specifier === "../data/questions") return { default: pool, __esModule: true };
   if (specifier === "../data/regions") return { regions };
   return nativeRequire(specifier);
 };
