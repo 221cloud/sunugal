@@ -49,6 +49,7 @@ export default function QuizScreen() {
   const router = useRouter();
   const { mode } = useLocalSearchParams<{ mode?: string }>();
   const isReplay = mode === "replay";
+  const isInfinite = mode === "infinite";
   const [session, setSession] = useState<QuizSession | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
@@ -70,8 +71,9 @@ export default function QuizScreen() {
           setCompletedToday(true);
           return;
         }
-        const unlockedRegionNames = regions
-          .slice(0, getUnlockedRegionCount(progress.cauris))
+        const unlockedRegionNames = (isInfinite
+          ? regions
+          : regions.slice(0, getUnlockedRegionCount(progress.cauris)))
           .map((region) => region.name);
         const selectedQuestions = isReplay
           ? getReplayQuestions(progress.missedQuestionIds)
@@ -124,6 +126,9 @@ export default function QuizScreen() {
     try {
       await saveProgress(result);
       setPhase("complete");
+      if (!isReplay && getUnlockedRegionCount(result.cauris) === regions.length && !result.congratulationsSeen) {
+        router.replace("/felicitations");
+      }
     } catch {
       setPhase("save-error");
     }
@@ -263,7 +268,7 @@ export default function QuizScreen() {
             <Text style={styles.backArrow}>‹</Text>
             <Text style={styles.backText}>{text.quizBack}</Text>
           </Pressable>
-          <Text style={styles.eyebrow}>{isReplay ? text.replay : text.daily}</Text>
+          <Text style={styles.eyebrow}>{isReplay ? text.replay : isInfinite ? text.infinite : text.daily}</Text>
           <View style={styles.headerSpacer} />
         </View>
 
