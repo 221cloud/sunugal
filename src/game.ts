@@ -17,6 +17,24 @@ export function shuffleChoices<T>(choices: T[], random = Math.random): T[] {
   return shuffled;
 }
 
+export function getReplayQuestions(
+  successfulQuestionIds: string[],
+  count = DAILY_QUESTION_COUNT,
+  pool: Question[] = questions,
+): Question[] {
+  if (!Number.isInteger(count) || count < 1 || pool.length < count) {
+    throw new Error("Le nombre de questions à rejouer est invalide.");
+  }
+
+  const successful = new Set(successfulQuestionIds);
+  const notYetSuccessful = pool.filter((question) => !successful.has(question.id));
+  const mastered = pool.filter((question) => successful.has(question.id));
+  return [
+    ...shuffleChoices(notYetSuccessful),
+    ...shuffleChoices(mastered),
+  ].slice(0, count);
+}
+
 export function getLocalDateKey(date = new Date()): string {
   return [
     date.getFullYear(),
@@ -99,22 +117,24 @@ export function getNextStreak(
 export function completeDailyQuiz(
   progress: Progress,
   dailyQuestions: Question[],
-  correctAnswers: number,
+  correctQuestionIds: string[],
   today = new Date(),
 ): Progress {
   if (
     dailyQuestions.length !== DAILY_QUESTION_COUNT ||
-    !Number.isInteger(correctAnswers) ||
-    correctAnswers < 0 ||
-    correctAnswers > dailyQuestions.length
+    !Array.isArray(correctQuestionIds) ||
+    correctQuestionIds.length > dailyQuestions.length ||
+    new Set(correctQuestionIds).size !== correctQuestionIds.length ||
+    correctQuestionIds.some((id) => !dailyQuestions.some((question) => question.id === id))
   ) {
     throw new Error("Le résultat du quiz quotidien est invalide.");
   }
 
-  let cauris = progress.cauris;
-  for (let answer = 0; answer < correctAnswers; answer += 1) {
-    cauris = awardAnswer(cauris, true);
-  }
+  const newlySuccessful = correctQuestionIds.filter(
+    (id) => !progress.successfulQuestionIds.includes(id),
+  );
+  const successfulQuestionIds = [...progress.successfulQuestionIds, ...newlySuccessful];
+  const cauris = progress.cauris + newlySuccessful.length * CAURIS_PER_CORRECT_ANSWER;
 
   const dateKey = getLocalDateKey(today);
   return {
@@ -122,8 +142,32 @@ export function completeDailyQuiz(
     cauris,
     streak: getNextStreak(progress, today),
     lastPlayedDate: dateKey,
-    lastScore: correctAnswers,
+    lastScore: correctQuestionIds.length,
     lastScoreDate: dateKey,
     seenQuestionIds: getNextQuestionHistory(progress, dailyQuestions),
+    successfulQuestionIds,
+  };
+}
+
+export function completeReplayQuiz(
+  progress: Progress,
+  correctQuestionIds: string[],
+): Progress {
+  const validIds = new Set(questions.map((question) => question.id));
+  if (
+    !Array.isArray(correctQuestionIds) ||
+    new Set(correctQuestionIds).size !== correctQuestionIds.length ||
+    correctQuestionIds.some((id) => !validIds.has(id))
+  ) {
+    throw new Error("Le résultat du rejeu est invalide.");
+  }
+
+  const newlySuccessful = correctQuestionIds.filter(
+    (id) => !progress.successfulQuestionIds.includes(id),
+  );
+  return {
+    ...progress,
+    cauris: progress.cauris + newlySuccessful.length * CAURIS_PER_CORRECT_ANSWER,
+    successfulQuestionIds: [...progress.successfulQuestionIds, ...newlySuccessful],
   };
 }

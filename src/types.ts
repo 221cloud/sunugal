@@ -21,4 +21,5 @@ export interface Progress {
   lastScoreDate: string | null;
   language: Language;
   seenQuestionIds: string[];
+  successfulQuestionIds: string[];
 }

@@ -7,19 +7,21 @@ import {
   Text,
   View,
 } from "react-native";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import {
   CAURIS_PER_CORRECT_ANSWER,
   completeDailyQuiz,
+  completeReplayQuiz,
   DAILY_QUESTION_COUNT,
   getDailyQuestions,
   getLocalDateKey,
+  getReplayQuestions,
   shuffleChoices,
 } from "../src/game";
 import { labels } from "../src/i18n";
 import { loadProgress, saveProgress } from "../src/storage";
-import type { Language, Progress, Question } from "../src/types";
+import type { Progress, Question } from "../src/types";
 
 const colors = {
   green: "#087B5D",
@@ -43,6 +45,8 @@ type QuizPhase = "question" | "review" | "saving" | "save-error" | "complete";
 
 export default function QuizScreen() {
   const router = useRouter();
+  const { mode } = useLocalSearchParams<{ mode?: string }>();
+  const isReplay = mode === "replay";
   const [session, setSession] = useState<QuizSession | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
@@ -50,6 +54,7 @@ export default function QuizScreen() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [correctCount, setCorrectCount] = useState(0);
+  const [correctQuestionIds, setCorrectQuestionIds] = useState<string[]>([]);
   const [phase, setPhase] = useState<QuizPhase>("question");
   const [pendingProgress, setPendingProgress] = useState<Progress | null>(null);
 
@@ -58,12 +63,15 @@ export default function QuizScreen() {
     loadProgress()
       .then((progress) => {
         if (!active) return;
-        if (progress.lastPlayedDate === getLocalDateKey()) {
+        if (!isReplay && progress.lastPlayedDate === getLocalDateKey()) {
           setSession({ progress, questions: [] });
           setCompletedToday(true);
           return;
         }
-        const questions = getDailyQuestions(progress.seenQuestionIds).map((question) => ({
+        const selectedQuestions = isReplay
+          ? getReplayQuestions(progress.successfulQuestionIds)
+          : getDailyQuestions(progress.seenQuestionIds);
+        const questions = selectedQuestions.map((question) => ({
           ...question,
           choix: shuffleChoices(question.choix),
         }));
@@ -81,19 +89,26 @@ export default function QuizScreen() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [isReplay]);
 
   const text = labels[session?.progress.language ?? "fr"];
   const question = session?.questions[currentIndex];
   const isLastQuestion = session !== null && currentIndex === session.questions.length - 1;
-  const caurisEarned = correctCount * CAURIS_PER_CORRECT_ANSWER;
+  const caurisEarned = session === null
+    ? 0
+    : correctQuestionIds.filter(
+      (id) => !session.progress.successfulQuestionIds.includes(id),
+    ).length * CAURIS_PER_CORRECT_ANSWER;
 
   const goHome = () => router.replace("/");
 
   const chooseAnswer = (answer: string) => {
     if (phase !== "question" || selectedAnswer !== null || !question) return;
     setSelectedAnswer(answer);
-    if (answer === question.reponse) setCorrectCount((count) => count + 1);
+    if (answer === question.reponse) {
+      setCorrectCount((count) => count + 1);
+      setCorrectQuestionIds((ids) => [...ids, question.id]);
+    }
     setPhase("review");
   };
 
@@ -109,7 +124,9 @@ export default function QuizScreen() {
 
   const finishQuiz = () => {
     if (!session || phase !== "review") return;
-    const result = completeDailyQuiz(session.progress, session.questions, correctCount);
+    const result = isReplay
+      ? completeReplayQuiz(session.progress, correctQuestionIds)
+      : completeDailyQuiz(session.progress, session.questions, correctQuestionIds);
     setPendingProgress(result);
     void persistResult(result);
   };
@@ -173,13 +190,19 @@ export default function QuizScreen() {
         <View style={styles.resultPage}>
           <View style={styles.resultMark}><Text style={styles.resultMarkText}>✓</Text></View>
           <Text style={styles.eyebrow}>SUNUGAL</Text>
-          <Text style={styles.resultTitle}>{text.quizResult}</Text>
+          <Text style={styles.resultTitle}>{isReplay ? text.replayTitle : text.quizResult}</Text>
           <View style={styles.scoreCard}>
             <Text style={styles.scoreValue}>{correctCount} / {session.questions.length}</Text>
-            <Text style={styles.scoreLabel}>{text.quizScore}</Text>
-            <View style={styles.resultDivider} />
-            <Text style={styles.cauriReward}>{caurisEarned}</Text>
-            <Text style={styles.scoreLabel}>{text.quizCauris}</Text>
+            <Text style={styles.scoreLabel}>{isReplay ? text.replayScore : text.quizScore}</Text>
+            {isReplay && caurisEarned === 0 ? (
+              <Text style={styles.noRewardText}>{text.replayNoCauris}</Text>
+            ) : (
+              <>
+                <View style={styles.resultDivider} />
+                <Text style={styles.cauriReward}>{caurisEarned}</Text>
+                <Text style={styles.scoreLabel}>{isReplay ? text.replayCauris : text.quizCauris}</Text>
+              </>
+            )}
           </View>
           {phase === "saving" && (
             <View style={styles.saveStatus}>
@@ -228,7 +251,7 @@ export default function QuizScreen() {
             <Text style={styles.backArrow}>‹</Text>
             <Text style={styles.backText}>{text.quizBack}</Text>
           </Pressable>
-          <Text style={styles.eyebrow}>{text.daily}</Text>
+          <Text style={styles.eyebrow}>{isReplay ? text.replay : text.daily}</Text>
           <View style={styles.headerSpacer} />
         </View>
 
@@ -377,6 +400,7 @@ const styles = StyleSheet.create({
   scoreLabel: { color: colors.muted, fontSize: 12, fontWeight: "700", marginTop: 3 },
   resultDivider: { height: 1, alignSelf: "stretch", backgroundColor: "#ECEDE5", marginVertical: 17 },
   cauriReward: { color: colors.ink, fontSize: 27, fontWeight: "900" },
+  noRewardText: { color: colors.green, fontSize: 14, lineHeight: 21, fontWeight: "900", textAlign: "center", marginTop: 20 },
   saveStatus: { alignItems: "center", gap: 9, marginTop: 22 },
   saveStatusText: { color: colors.muted, fontSize: 12, fontWeight: "700" },
   saveErrorBox: { alignSelf: "stretch", alignItems: "center", marginTop: 18, padding: 14, borderRadius: 15, backgroundColor: colors.paleCoral },

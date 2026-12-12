@@ -195,6 +195,20 @@ export default function HomeScreen() {
           <Text style={styles.buttonArrow}>→</Text>
         </Pressable>
         <Text style={styles.rewardHint}>{doneToday ? text.tomorrow : text.rewardHint}</Text>
+        {doneToday && (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push({ pathname: "/quiz", params: { mode: "replay" } })}
+            style={({ pressed }) => [styles.replayButton, pressed && styles.buttonPressed]}
+          >
+            <Text style={styles.replayIcon}>↻</Text>
+            <View style={styles.replayCopy}>
+              <Text style={styles.replayButtonText}>{text.replay}</Text>
+              <Text style={styles.replaySubtitle}>{text.replaySubtitle}</Text>
+            </View>
+            <Text style={styles.mapButtonArrow}>→</Text>
+          </Pressable>
+        )}
 
         <View style={styles.regionsCard}>
           <View style={styles.regionsHeading}>
@@ -292,6 +306,11 @@ const styles = StyleSheet.create({
   playButtonText: { color: colors.white, fontSize: 15, fontWeight: "900", flex: 1 },
   buttonArrow: { color: colors.lime, fontSize: 22, fontWeight: "700" },
   rewardHint: { color: colors.muted, fontSize: 10, textAlign: "center", marginTop: 9 },
+  replayButton: { minHeight: 62, flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 14, marginTop: 12, borderRadius: 16, backgroundColor: colors.white },
+  replayIcon: { color: colors.green, fontSize: 25, fontWeight: "800" },
+  replayCopy: { flex: 1 },
+  replayButtonText: { color: colors.ink, fontSize: 13, fontWeight: "900" },
+  replaySubtitle: { color: colors.muted, fontSize: 10, marginTop: 3 },
   regionsCard: { marginTop: 24, padding: 16, borderRadius: 20, backgroundColor: "#ECEFE4" },
   regionsHeading: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   regionsTitle: { color: colors.ink, fontWeight: "900", fontSize: 17, marginTop: 4 },
