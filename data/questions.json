@@ -569,5 +569,185 @@
     "reponse": "Sel",
     "explication": "À vérifier — Les salines y sont nombreuses.",
     "media": null
+  },
+  {
+    "id": "diourbel-grand-magal-touba",
+    "region": "Diourbel",
+    "langue": "fr",
+    "type": "text",
+    "question": "Que commémore le Grand Magal de Touba ?",
+    "choix": [
+      "Le départ en exil de Cheikh Ahmadou Bamba au Gabon",
+      "La naissance du Prophète",
+      "La fin du Ramadan"
+    ],
+    "reponse": "Le départ en exil de Cheikh Ahmadou Bamba au Gabon",
+    "explication": "À vérifier — Il rappelle l'exil de 1895 et sa résilience.",
+    "media": null
+  },
+  {
+    "id": "diourbel-fondateur-touba",
+    "region": "Diourbel",
+    "langue": "fr",
+    "type": "text",
+    "question": "Qui a fondé la ville de Touba ?",
+    "choix": [
+      "Cheikh Ahmadou Bamba",
+      "El Hadj Malick Sy",
+      "Cheikh Ibrahima Niass"
+    ],
+    "reponse": "Cheikh Ahmadou Bamba",
+    "explication": "À vérifier — Touba est le centre du mouridisme.",
+    "media": null
+  },
+  {
+    "id": "diourbel-fondation-touba-1888",
+    "region": "Diourbel",
+    "langue": "fr",
+    "type": "text",
+    "question": "En quelle année Touba a-t-elle été fondée ?",
+    "choix": [
+      "1888",
+      "1920",
+      "1960"
+    ],
+    "reponse": "1888",
+    "explication": "À vérifier — Cheikh Ahmadou Bamba l'a créée avant son exil.",
+    "media": null
+  },
+  {
+    "id": "diourbel-signification-magal",
+    "region": "Diourbel",
+    "langue": "fr",
+    "type": "text",
+    "question": "Que signifie « Magal » en wolof ?",
+    "choix": [
+      "Commémoration, hommage",
+      "Récolte",
+      "Pèlerinage"
+    ],
+    "reponse": "Commémoration, hommage",
+    "explication": "À vérifier — Le mot désigne une grande célébration.",
+    "media": null
+  },
+  {
+    "id": "fatick-ancienne-region-sine-saloum",
+    "region": "Fatick",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quelle ancienne région a été divisée en 1984 pour créer Fatick et Kaolack ?",
+    "choix": [
+      "Sine-Saloum",
+      "Casamance",
+      "Fleuve"
+    ],
+    "reponse": "Sine-Saloum",
+    "explication": "À vérifier — Les anciens royaumes du Sine et du Saloum lui donnent son nom.",
+    "media": null
+  },
+  {
+    "id": "fatick-departement-foundiougne",
+    "region": "Fatick",
+    "langue": "fr",
+    "type": "text",
+    "question": "Lequel de ces départements appartient à la région de Fatick ?",
+    "choix": [
+      "Foundiougne",
+      "Nioro du Rip",
+      "Guinguinéo"
+    ],
+    "reponse": "Foundiougne",
+    "explication": "À vérifier — Nioro du Rip et Guinguinéo sont dans la région de Kaolack.",
+    "media": null
+  },
+  {
+    "id": "fatick-culture-arachide",
+    "region": "Fatick",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quelle culture de rente est au cœur de l'économie de la région de Fatick, avec la pêche ?",
+    "choix": [
+      "Arachide",
+      "Cacao",
+      "Coton"
+    ],
+    "reponse": "Arachide",
+    "explication": "À vérifier — L'arachide domine l'agriculture de la région.",
+    "media": null
+  },
+  {
+    "id": "fatick-ethnie-sine",
+    "region": "Fatick",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quelle ethnie est dominante dans l'ancien royaume du Sine ?",
+    "choix": [
+      "Sérère",
+      "Diola",
+      "Bassari"
+    ],
+    "reponse": "Sérère",
+    "explication": "À vérifier — Le Sine est un pays sérère.",
+    "media": null
+  },
+  {
+    "id": "kaffrine-creation-2008",
+    "region": "Kaffrine",
+    "langue": "fr",
+    "type": "text",
+    "question": "En quelle année la région de Kaffrine a-t-elle été créée ?",
+    "choix": [
+      "2008",
+      "1984",
+      "1960"
+    ],
+    "reponse": "2008",
+    "explication": "À vérifier — Elle a été créée avec Kédougou et Sédhiou.",
+    "media": null
+  },
+  {
+    "id": "kaffrine-detachee-kaolack",
+    "region": "Kaffrine",
+    "langue": "fr",
+    "type": "text",
+    "question": "De quelle région Kaffrine a-t-elle été détachée ?",
+    "choix": [
+      "Kaolack",
+      "Tambacounda",
+      "Fatick"
+    ],
+    "reponse": "Kaolack",
+    "explication": "À vérifier — Elle est née de la réforme administrative de 2008.",
+    "media": null
+  },
+  {
+    "id": "kaffrine-departement-malem-hodar",
+    "region": "Kaffrine",
+    "langue": "fr",
+    "type": "text",
+    "question": "Lequel de ces départements appartient à la région de Kaffrine ?",
+    "choix": [
+      "Malem Hodar",
+      "Gossas",
+      "Nioro du Rip"
+    ],
+    "reponse": "Malem Hodar",
+    "explication": "À vérifier — Kaffrine compte quatre départements.",
+    "media": null
+  },
+  {
+    "id": "kaffrine-baobab-penc-malem-hodar",
+    "region": "Kaffrine",
+    "langue": "fr",
+    "type": "text",
+    "question": "À Malem Hodar, quel arbre millénaire est associé au Penc, lieu sacré de justice ?",
+    "choix": [
+      "Baobab",
+      "Fromager",
+      "Tamarinier"
+    ],
+    "reponse": "Baobab",
+    "explication": "À vérifier — Le Penc est un lieu de rassemblement traditionnel.",
+    "media": null
   }
 ]
