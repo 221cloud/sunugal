@@ -31,3 +31,6 @@ jobs:
 
       - name: Export web app
         run: npx expo export --platform web
+
+      - name: Export native Android bundle
+        run: npx expo export --platform android
