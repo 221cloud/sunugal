@@ -50,7 +50,14 @@ jobs:
             echo "Android sdkmanager was not found under $SDK_ROOT/cmdline-tools"
             exit 1
           fi
+          set +e
           yes | "$SDKMANAGER" --licenses
+          SDKMANAGER_STATUS=${PIPESTATUS[1]}
+          set -e
+          if [ "$SDKMANAGER_STATUS" -ne 0 ]; then
+            echo "sdkmanager --licenses failed with exit code $SDKMANAGER_STATUS"
+            exit "$SDKMANAGER_STATUS"
+          fi
           "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Generate Android native project
