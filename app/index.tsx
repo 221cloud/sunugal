@@ -195,6 +195,20 @@ export default function HomeScreen() {
           <Text style={styles.buttonArrow}>→</Text>
         </Pressable>
         <Text style={styles.rewardHint}>{doneToday ? text.tomorrow : text.rewardHint}</Text>
+        {getUnlockedRegionCount(progress.cauris) === regions.length && (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push({ pathname: "/quiz", params: { mode: "infinite" } })}
+            style={({ pressed }) => [styles.replayButton, pressed && styles.buttonPressed]}
+          >
+            <Text style={styles.replayIcon}>∞</Text>
+            <View style={styles.replayCopy}>
+              <Text style={styles.replayButtonText}>{text.infinite}</Text>
+              <Text style={styles.replaySubtitle}>{text.rewardHint}</Text>
+            </View>
+            <Text style={styles.mapButtonArrow}>→</Text>
+          </Pressable>
+        )}
         {doneToday && progress.missedQuestionIds.length > 0 && (
           <Pressable
             accessibilityRole="button"
