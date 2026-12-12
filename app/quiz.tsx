@@ -126,7 +126,7 @@ export default function QuizScreen() {
     try {
       await saveProgress(result);
       setPhase("complete");
-      if (!isReplay && getUnlockedRegionCount(result.cauris) === regions.length && !result.congratulationsSeen) {
+      if (getUnlockedRegionCount(result.cauris) === regions.length && !result.congratulationsSeen) {
         router.replace("/felicitations");
       }
     } catch {
