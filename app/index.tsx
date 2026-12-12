@@ -169,6 +169,11 @@ export default function HomeScreen() {
             <View>
               <Text style={styles.statLabel}>{text.streak}</Text>
               <Text style={styles.statValue}>{progress.streak}</Text>
+              {progress.streak >= 7 && (
+                <Text style={styles.streakBadge}>
+                  {progress.streak >= 100 ? text.badge100 : progress.streak >= 30 ? text.badge30 : text.badge7}
+                </Text>
+              )}
             </View>
             <Text style={styles.statUnit}>{progress.streak === 1 ? text.day : text.days}</Text>
           </View>
@@ -306,6 +311,7 @@ const styles = StyleSheet.create({
   streakIcon: { backgroundColor: "#FBE8E2" },
   statLabel: { color: colors.muted, fontSize: 9, fontWeight: "700" },
   statValue: { color: colors.ink, fontSize: 21, fontWeight: "900", marginTop: 1 },
+  streakBadge: { color: colors.green, fontSize: 8, fontWeight: "900", marginTop: 2 },
   statUnit: { marginLeft: "auto", color: "#C5A361", fontSize: 10, fontWeight: "800" },
   sectionHeading: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-end", marginTop: 25, marginBottom: 13 },
   sectionEyebrow: { color: colors.green, fontSize: 9, fontWeight: "900", letterSpacing: 1.3 },
