@@ -749,5 +749,185 @@
     "reponse": "Baobab",
     "explication": "À vérifier — Le Penc est un lieu de rassemblement traditionnel.",
     "media": null
+  },
+  {
+    "id": "kedougou-pays-bassari-unesco-2012",
+    "region": "Kédougou",
+    "langue": "fr",
+    "type": "text",
+    "question": "En quelle année le Pays Bassari a-t-il été inscrit au patrimoine mondial de l'UNESCO ?",
+    "choix": [
+      "2012",
+      "2006",
+      "2018"
+    ],
+    "reponse": "2012",
+    "explication": "À vérifier — Il protège des paysages culturels uniques.",
+    "media": null
+  },
+  {
+    "id": "kedougou-peuples-pays-bassari",
+    "region": "Kédougou",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quels peuples sont associés aux paysages culturels du Pays Bassari ?",
+    "choix": [
+      "Bassari, Peul et Bédik",
+      "Wolof, Sérère et Diola",
+      "Mandingue, Soninké et Toucouleur"
+    ],
+    "reponse": "Bassari, Peul et Bédik",
+    "explication": "À vérifier — Chaque peuple a ses villages, ses rites et ses paysages.",
+    "media": null
+  },
+  {
+    "id": "kedougou-zone-bedik-bandafassi",
+    "region": "Kédougou",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quelle zone du Pays Bassari correspond au peuple Bédik ?",
+    "choix": [
+      "Bandafassi",
+      "Salémata",
+      "Dindéfello"
+    ],
+    "reponse": "Bandafassi",
+    "explication": "À vérifier — Salémata est la zone bassari, Dindéfello la zone peule.",
+    "media": null
+  },
+  {
+    "id": "kedougou-massif-fouta-djalon",
+    "region": "Kédougou",
+    "langue": "fr",
+    "type": "text",
+    "question": "Les collines du Pays Bassari sont les contreforts de quel massif ?",
+    "choix": [
+      "Fouta Djalon",
+      "Atakora",
+      "Aïr"
+    ],
+    "reponse": "Fouta Djalon",
+    "explication": "À vérifier — Ce massif traverse la frontière avec la Guinée.",
+    "media": null
+  },
+  {
+    "id": "kolda-royaume-fouladou-capitale",
+    "region": "Kolda",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel royaume peul avait Kolda pour capitale ?",
+    "choix": [
+      "Fouladou",
+      "Djolof",
+      "Cayor"
+    ],
+    "reponse": "Fouladou",
+    "explication": "À vérifier — Kolda est la capitale historique du Fouladou.",
+    "media": null
+  },
+  {
+    "id": "kolda-tata-ndorna-moussa-molo",
+    "region": "Kolda",
+    "langue": "fr",
+    "type": "text",
+    "question": "À quel roi du Fouladou le Tata de Ndorna est-il associé ?",
+    "choix": [
+      "Moussa Molo Baldé",
+      "Alpha Molo Baldé",
+      "Lat Dior"
+    ],
+    "reponse": "Moussa Molo Baldé",
+    "explication": "À vérifier — C'est l'un des sites historiques les plus visités de Kolda.",
+    "media": null
+  },
+  {
+    "id": "kolda-departement-velingara",
+    "region": "Kolda",
+    "langue": "fr",
+    "type": "text",
+    "question": "Lequel de ces départements appartient à la région de Kolda ?",
+    "choix": [
+      "Vélingara",
+      "Goudomp",
+      "Bounkiling"
+    ],
+    "reponse": "Vélingara",
+    "explication": "À vérifier — Goudomp et Bounkiling sont dans la région de Sédhiou.",
+    "media": null
+  },
+  {
+    "id": "kolda-daaka-medina-gounass",
+    "region": "Kolda",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel rassemblement religieux annuel est célèbre à Médina Gounass ?",
+    "choix": [
+      "Daaka",
+      "Magal",
+      "Gamou"
+    ],
+    "reponse": "Daaka",
+    "explication": "À vérifier — Le Daaka est un grand rassemblement spirituel.",
+    "media": null
+  },
+  {
+    "id": "sedhiou-departement-region-kolda",
+    "region": "Sédhiou",
+    "langue": "fr",
+    "type": "text",
+    "question": "De quelle région Sédhiou était-elle un département avant 2008 ?",
+    "choix": [
+      "Kolda",
+      "Ziguinchor",
+      "Tambacounda"
+    ],
+    "reponse": "Kolda",
+    "explication": "À vérifier — Elle est devenue région en 2008.",
+    "media": null
+  },
+  {
+    "id": "sedhiou-affluent-soungrougrou",
+    "region": "Sédhiou",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel est le principal affluent du fleuve Casamance dans la région de Sédhiou ?",
+    "choix": [
+      "Soungrougrou",
+      "Saloum",
+      "Sine"
+    ],
+    "reponse": "Soungrougrou",
+    "explication": "À vérifier — Le fleuve et son affluent forment le réseau d'eau de la région.",
+    "media": null
+  },
+  {
+    "id": "sedhiou-departement-goudomp",
+    "region": "Sédhiou",
+    "langue": "fr",
+    "type": "text",
+    "question": "Lequel de ces départements appartient à la région de Sédhiou ?",
+    "choix": [
+      "Goudomp",
+      "Vélingara",
+      "Oussouye"
+    ],
+    "reponse": "Goudomp",
+    "explication": "À vérifier — Goudomp est l'un des trois départements.",
+    "media": null
+  },
+  {
+    "id": "sedhiou-partie-casamance-moyenne",
+    "region": "Sédhiou",
+    "langue": "fr",
+    "type": "text",
+    "question": "Comment appelle-t-on la partie centrale de la Casamance, qui correspond à Sédhiou ?",
+    "choix": [
+      "Moyenne Casamance",
+      "Haute-Casamance",
+      "Basse-Casamance"
+    ],
+    "reponse": "Moyenne Casamance",
+    "explication": "À vérifier — Elle se situe entre la Basse et la Haute-Casamance.",
+    "media": null
   }
 ]
