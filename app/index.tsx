@@ -5,6 +5,7 @@ import { useFocusEffect, useRouter } from "expo-router";
 import {
   ActivityIndicator,
   Alert,
+  Linking,
   Platform,
   Pressable,
   ScrollView,
@@ -48,6 +49,7 @@ export default function HomeScreen() {
   const [progress, setProgress] = useState<Progress | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [showInstallGuide, setShowInstallGuide] = useState(false);
+  const [showApkGuide, setShowApkGuide] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -202,6 +204,38 @@ export default function HomeScreen() {
           <Text style={styles.buttonArrow}>→</Text>
         </Pressable>
         <Text style={styles.rewardHint}>{doneToday ? text.tomorrow : text.rewardHint}</Text>
+        {Platform.OS === "android" && (
+          <View style={styles.installCard}>
+            <Pressable
+              accessibilityRole="link"
+              onPress={() => void Linking.openURL("https://github.com/221cloud/sunugal/releases/latest/download/Sunugal.apk")}
+              style={({ pressed }) => [styles.installToggle, pressed && styles.buttonPressed]}
+            >
+              <Text style={styles.installLink}>↓ Télécharger l'APK</Text>
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityState={{ expanded: showApkGuide }}
+              onPress={() => setShowApkGuide((visible) => !visible)}
+              style={styles.installToggle}
+            >
+              <Text style={styles.installText}>Étapes d'installation</Text>
+              <Text style={styles.installToggleIcon}>{showApkGuide ? "−" : "+"}</Text>
+            </Pressable>
+            {showApkGuide && (
+              <View style={styles.installInstructions}>
+                <Text style={styles.installHeading}>Français</Text>
+                <Text style={styles.installText}>1. Télécharge l'APK sur ton téléphone Android.</Text>
+                <Text style={styles.installText}>2. Ouvre le fichier téléchargé et autorise l'installation depuis cette source si Android le demande.</Text>
+                <Text style={styles.installText}>3. Appuie sur « Installer », puis ouvre Sunugal.</Text>
+                <Text style={styles.installHeading}>Wolof (à vérifier)</Text>
+                <Text style={styles.installText}>1. Yebbi APK bi ci sa telefon Android.</Text>
+                <Text style={styles.installText}>2. Ubbil fichier bi; su Android laajee, may ko ndigal ngir samp ci fii.</Text>
+                <Text style={styles.installText}>3. Cuqal « Installer », nga ubbi Sunugal.</Text>
+              </View>
+            )}
+          </View>
+        )}
         {Platform.OS === "web" && (
           <View style={styles.installCard}>
             <Pressable
