@@ -61,6 +61,17 @@ jobs:
       - name: Generate native Android project
         run: npx expo prebuild --platform android --clean --no-install
 
+      - name: Capture generated Android Gradle configuration
+        shell: bash
+        run: |
+          echo "=== Generated android/settings.gradle ==="
+          nl -ba android/settings.gradle | sed -n '1,100p'
+          echo "=== Generated Gradle wrapper version ==="
+          grep '^distributionUrl=' android/gradle/wrapper/gradle-wrapper.properties
+          echo "=== React Native Gradle plugin package ==="
+          node -p "require('./node_modules/react-native/package.json').version"
+          node -p "require('./node_modules/@react-native/gradle-plugin/package.json').version"
+
       - name: Restore Android release keystore
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -103,7 +114,7 @@ jobs:
         run: |
           cd android
           chmod +x ./gradlew
-          ./gradlew :app:assembleRelease --no-daemon -I "$RUNNER_TEMP/android-signing.gradle"
+          ./gradlew :app:assembleRelease --no-daemon --stacktrace --info -I "$RUNNER_TEMP/android-signing.gradle"
           cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/Sunugal.apk"
 
       - name: Verify APK signature
