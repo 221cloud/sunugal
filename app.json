@@ -18,7 +18,8 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.sunugal.app"
+      "package": "com.sunugal.app",
+      "versionCode": 2
     },
     "web": {
       "bundler": "metro",
