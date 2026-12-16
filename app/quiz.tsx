@@ -8,6 +8,7 @@ import {
   View,
 } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
+import { isTestMode } from "../src/testMode";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { regions } from "../data/regions";
 import {
@@ -47,7 +48,8 @@ type QuizPhase = "question" | "review" | "saving" | "save-error" | "complete";
 
 export default function QuizScreen() {
   const router = useRouter();
-  const { mode } = useLocalSearchParams<{ mode?: string }>();
+  const { mode, test } = useLocalSearchParams<{ mode?: string; test?: string | string[] }>();
+  const testMode = isTestMode(test);
   const isReplay = mode === "replay";
   const isInfinite = mode === "infinite";
   const [session, setSession] = useState<QuizSession | null>(null);
@@ -66,7 +68,7 @@ export default function QuizScreen() {
     loadProgress()
       .then((progress) => {
         if (!active) return;
-        if (!isReplay && progress.lastPlayedDate === getLocalDateKey()) {
+        if (!isReplay && !testMode && progress.lastPlayedDate === getLocalDateKey()) {
           setSession({ progress, questions: [] });
           setCompletedToday(true);
           return;
@@ -98,7 +100,7 @@ export default function QuizScreen() {
     return () => {
       active = false;
     };
-  }, [isReplay]);
+  }, [isReplay, testMode]);
 
   const text = labels[session?.progress.language ?? "fr"];
   const question = session?.questions[currentIndex];
@@ -258,6 +260,7 @@ export default function QuizScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.page} showsVerticalScrollIndicator={false}>
+        {testMode && <View style={styles.testBanner}><Text style={styles.testBannerText}>Mode test</Text></View>}
         <View style={styles.header}>
           <Pressable
             accessibilityRole="button"
@@ -362,6 +365,8 @@ export default function QuizScreen() {
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: colors.cream },
+  testBanner: { alignSelf: "flex-start", backgroundColor: colors.coral, borderRadius: 10, paddingVertical: 8, paddingHorizontal: 12, marginTop: 8 },
+  testBannerText: { color: colors.white, fontSize: 11, fontWeight: "900", letterSpacing: 1 },
   page: { width: "100%", maxWidth: 680, alignSelf: "center", paddingHorizontal: 22, paddingTop: 8, paddingBottom: 34 },
   centered: { flex: 1, backgroundColor: colors.cream, alignItems: "center", justifyContent: "center", padding: 28 },
   header: { minHeight: 52, flexDirection: "row", alignItems: "center", justifyContent: "space-between" },

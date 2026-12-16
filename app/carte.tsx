@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { useFocusEffect, useRouter } from "expo-router";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import {
   ActivityIndicator,
   Pressable,
@@ -14,6 +14,7 @@ import { getCaurisToNextRegion, getUnlockedRegionCount, isRegionUnlocked } from 
 import { labels } from "../src/i18n";
 import { loadProgress } from "../src/storage";
 import type { Progress } from "../src/types";
+import { isTestMode } from "../src/testMode";
 
 const colors = {
   green: "#087B5D",
@@ -27,6 +28,8 @@ const colors = {
 
 export default function CarteScreen() {
   const router = useRouter();
+  const { test } = useLocalSearchParams<{ test?: string | string[] }>();
+  const testMode = isTestMode(test);
   const [progress, setProgress] = useState<Progress | null>(null);
   const [loadError, setLoadError] = useState(false);
 
@@ -80,6 +83,7 @@ export default function CarteScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.page} showsVerticalScrollIndicator={false}>
+        {testMode && <View style={styles.testBanner}><Text style={styles.testBannerText}>Mode test</Text></View>}
         <Pressable
           accessibilityRole="button"
           onPress={goHome}
@@ -148,6 +152,8 @@ export default function CarteScreen() {
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: colors.cream },
+  testBanner: { alignSelf: "flex-start", backgroundColor: "#E27F67", borderRadius: 10, paddingVertical: 8, paddingHorizontal: 12, marginBottom: 10 },
+  testBannerText: { color: "#FFFFFF", fontSize: 11, fontWeight: "900", letterSpacing: 1 },
   page: { width: "100%", maxWidth: 680, alignSelf: "center", paddingHorizontal: 22, paddingTop: 8, paddingBottom: 34 },
   centered: { flex: 1, backgroundColor: colors.cream, alignItems: "center", justifyContent: "center", padding: 28 },
   backButton: { minHeight: 40, flexDirection: "row", alignItems: "center", alignSelf: "flex-start", gap: 5, marginBottom: 12 },
