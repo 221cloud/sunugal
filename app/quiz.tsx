@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";\nimport AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   ActivityIndicator,
   Pressable,
@@ -8,7 +8,7 @@ import {
   View,
 } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { isTestMode } from "../src/testMode";
+import { getTestQuestions, isTestMode } from "../src/testMode";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { regions } from "../data/regions";
 import {
@@ -48,7 +48,7 @@ type QuizPhase = "question" | "review" | "saving" | "save-error" | "complete";
 
 export default function QuizScreen() {
   const router = useRouter();
-  const { mode, test } = useLocalSearchParams<{ mode?: string; test?: string | string[] }>();
+  const { mode, test, region } = useLocalSearchParams<{ mode?: string; test?: string | string[]; region?: string | string[] }>();\n  const testRegion = Array.isArray(region) ? region[0] : region;
   const testMode = isTestMode(test);
   const isReplay = mode === "replay";
   const isInfinite = mode === "infinite";
@@ -100,7 +100,7 @@ export default function QuizScreen() {
     return () => {
       active = false;
     };
-  }, [isReplay, testMode]);
+  }, [isReplay, testMode, testRegion]);
 
   const text = labels[session?.progress.language ?? "fr"];
   const question = session?.questions[currentIndex];

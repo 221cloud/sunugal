@@ -16,7 +16,7 @@ import {
 import type { StyleProp, ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { regions } from "../data/regions";
-import { getLocalDateKey, getUnlockedRegionCount } from "../src/game";
+import { getLocalDateKey, getUnlockedRegionCount, questions } from "../src/game";
 import { labels } from "../src/i18n";
 import { loadProgress, saveProgress } from "../src/storage";
 import { isTestMode, resetProgressForTest, unlockNextRegionForTest } from "../src/testMode";
@@ -52,7 +52,7 @@ export default function HomeScreen() {
   const [progress, setProgress] = useState<Progress | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [showInstallGuide, setShowInstallGuide] = useState(false);
-  const [showApkGuide, setShowApkGuide] = useState(false);
+  const [showApkGuide, setShowApkGuide] = useState(false);\n  const [selectedTestRegion, setSelectedTestRegion] = useState<string | null>(null);
 
   useFocusEffect(
     useCallback(() => {
@@ -90,7 +90,7 @@ export default function HomeScreen() {
     if (!testMode && progress.lastPlayedDate === getLocalDateKey()) {
       Alert.alert(text.doneTitle, text.doneMessage);
     } else {
-      router.push({ pathname: "/quiz", params: testMode ? { test: "1" } : {} });
+      router.push({ pathname: "/quiz", params: testMode ? { test: "1", ...(selectedTestRegion ? { region: selectedTestRegion } : {}) } : {} });
     }
   };
 
@@ -348,7 +348,7 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: colors.cream },
   testBanner: { backgroundColor: colors.coral, borderRadius: 10, paddingVertical: 8, paddingHorizontal: 12, marginBottom: 12, alignSelf: "flex-start" },
   testBannerText: { color: colors.white, fontSize: 11, fontWeight: "900", letterSpacing: 1 },
-  testTools: { gap: 8, marginTop: 12, marginBottom: 8 },
+  testTools: { gap: 8, marginTop: 12, marginBottom: 8 },\n  testRegionLabel: { color: colors.ink, fontSize: 12, fontWeight: "900", marginTop: 4 },\n  testRegionOptions: { flexDirection: "row", flexWrap: "wrap", gap: 7, marginBottom: 4 },\n  testRegionOption: { borderRadius: 10, borderWidth: 1, borderColor: "#D7DCCF", backgroundColor: colors.white, paddingHorizontal: 10, paddingVertical: 8 },\n  testRegionOptionSelected: { backgroundColor: colors.green, borderColor: colors.green },\n  testRegionOptionText: { color: colors.ink, fontSize: 10, fontWeight: "800" },\n  testRegionOptionTextSelected: { color: colors.white },
   testButton: { backgroundColor: "#FBE8E2", borderWidth: 1, borderColor: colors.coral, borderRadius: 12, padding: 12 },
   testButtonText: { color: colors.ink, fontSize: 12, fontWeight: "800", textAlign: "center" },
   page: { width: "100%", maxWidth: 680, alignSelf: "center", paddingHorizontal: 22, paddingTop: 8, paddingBottom: 34 },

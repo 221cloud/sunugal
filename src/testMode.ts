@@ -25,3 +25,33 @@ export function unlockNextRegionForTest(progress: Progress, regionCount: number)
   if (unlockedCount >= regionCount) return progress;
   return { ...progress, cauris: unlockedCount * 50 };
 }
+
+
+/** Selects a random test challenge, avoiding the previous combination when possible. */
+export function getTestQuestions<T extends { id: string; region: string }>(
+  pool: T[], region?: string, previousIds: string[] = [], random = Math.random,
+): T[] {
+  const eligible = region ? pool.filter((question) => question.region === region) : [...pool];
+  if (eligible.length === 0) return [];
+  const count = Math.min(5, eligible.length);
+  const previous = [...previousIds].sort().join("|");
+  const shuffle = () => {
+    const values = [...eligible];
+    for (let index = values.length - 1; index > 0; index -= 1) {
+      const otherIndex = Math.floor(random() * (index + 1));
+      [values[index], values[otherIndex]] = [values[otherIndex], values[index]];
+    }
+    return values.slice(0, count);
+  };
+  let selected = shuffle();
+  for (let attempt = 0; attempt < 12 && count < eligible.length && selected.map((q) => q.id).sort().join("|") === previous; attempt += 1) {
+    selected = shuffle();
+  }
+  if (count < eligible.length && selected.map((q) => q.id).sort().join("|") === previous) {
+    const replacement = eligible.find((question) => !selected.some((item) => item.id === question.id));
+    if (replacement) selected = [...selected.slice(0, count - 1), replacement];
+  } else if (count === eligible.length && selected.map((q) => q.id).sort().join("|") === previous) {
+    selected = [...selected.slice(1), selected[0]];
+  }
+  return selected;
+}
