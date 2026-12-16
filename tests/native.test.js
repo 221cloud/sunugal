@@ -51,3 +51,17 @@ test("Android APK release workflow signs, verifies, and publishes a stable downl
   assert.ok(home.includes("releases/latest/download/Sunugal.apk"));
   assert.ok(home.includes("Wolof (à vérifier)"));
 });
+
+test("Android update checker validates the release APK and retries when the app returns to foreground", () => {
+  const checker = read("components/UpdateChecker.tsx");
+  assert.ok(checker.includes('AppState.addEventListener("change"'));
+  assert.ok(checker.includes('asset.name === "Sunugal.apk"'));
+  assert.ok(checker.includes('apkUrl.startsWith(APK_URL_PREFIX)'));
+  assert.ok(checker.includes('apkUrl.endsWith("/Sunugal.apk")'));
+  assert.ok(checker.includes("CHECK_INTERVAL_MS"));
+  assert.ok(checker.includes("release.prerelease"));
+  assert.ok(checker.includes("promptedVersion === latestVersion"));
+  assert.ok(checker.includes("Linking.openURL(apkUrl)"));
+  assert.ok(checker.includes("Le téléchargement de l'APK va commencer"));
+  assert.doesNotMatch(checker, /releases\/latest\/download\/Sunugal\.apk/);
+});
