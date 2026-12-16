@@ -90,7 +90,7 @@ export default function HomeScreen() {
     if (!testMode && progress.lastPlayedDate === getLocalDateKey()) {
       Alert.alert(text.doneTitle, text.doneMessage);
     } else {
-      router.push("/quiz");
+      router.push({ pathname: "/quiz", params: testMode ? { test: "1" } : {} });
     }
   };
 
