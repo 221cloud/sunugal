@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";\nimport AsyncStorage from "@react-native-async-storage/async-storage";
+import { useEffect, useState } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   ActivityIndicator,
   Pressable,
@@ -48,7 +49,8 @@ type QuizPhase = "question" | "review" | "saving" | "save-error" | "complete";
 
 export default function QuizScreen() {
   const router = useRouter();
-  const { mode, test, region } = useLocalSearchParams<{ mode?: string; test?: string | string[]; region?: string | string[] }>();\n  const testRegion = Array.isArray(region) ? region[0] : region;
+  const { mode, test, region } = useLocalSearchParams<{ mode?: string; test?: string | string[]; region?: string | string[] }>();
+  const testRegion = Array.isArray(region) ? region[0] : region;
   const testMode = isTestMode(test);
   const isReplay = mode === "replay";
   const isInfinite = mode === "infinite";
