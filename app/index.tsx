@@ -15,6 +15,7 @@ import {
 } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import appConfig from "../app.json";
 import { regions } from "../data/regions";
 import { getLocalDateKey, getUnlockedRegionCount, questions } from "../src/game";
 import { labels } from "../src/i18n";
@@ -115,6 +116,8 @@ export default function HomeScreen() {
 
   const text = labels[progress.language];
   const doneToday = progress.lastPlayedDate === getLocalDateKey();
+  const masteredCount = Math.min(progress.successfulQuestionIds.length, questions.length);
+  const masteredPercent = questions.length === 0 ? 0 : Math.round((masteredCount / questions.length) * 100);
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -190,6 +193,17 @@ export default function HomeScreen() {
             </View>
             <Text style={styles.statUnit}>{progress.streak === 1 ? text.day : text.days}</Text>
           </View>
+        </View>
+
+        <View style={styles.masteryCard}>
+          <View style={styles.masteryHeading}>
+            <Text style={styles.masteryTitle}>{text.masteryTitle}</Text>
+            <Text style={styles.masteryCount}>{masteredCount} / {questions.length}</Text>
+          </View>
+          <View style={styles.masteryTrack} accessibilityRole="progressbar" accessibilityLabel={text.masteryTitle} accessibilityValue={{ min: 0, max: questions.length, now: masteredCount }}>
+            <View style={[styles.masteryFill, { width: `${masteredPercent}%` }]} />
+          </View>
+          <Text style={styles.masteryCaption}>{text.masteryCaption}</Text>
         </View>
 
         <View style={styles.sectionHeading}>
@@ -355,6 +369,7 @@ export default function HomeScreen() {
             <Text style={styles.mapButtonArrow}>→</Text>
           </Pressable>
         </View>
+        <Text style={styles.versionLabel}>Sunugal · v{appConfig.expo.version}</Text>
       </ScrollView>
     </SafeAreaView>
   );
@@ -421,6 +436,14 @@ const styles = StyleSheet.create({
   statValue: { color: colors.ink, fontSize: 21, fontWeight: "900", marginTop: 1 },
   streakBadge: { color: colors.green, fontSize: 8, fontWeight: "900", marginTop: 2 },
   statUnit: { marginLeft: "auto", color: "#C5A361", fontSize: 10, fontWeight: "800" },
+  masteryCard: { marginTop: 12, padding: 15, borderRadius: 16, backgroundColor: colors.white },
+  masteryHeading: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+  masteryTitle: { color: colors.ink, fontSize: 12, fontWeight: "900" },
+  masteryCount: { color: colors.green, fontSize: 13, fontWeight: "900" },
+  masteryTrack: { height: 8, borderRadius: 5, backgroundColor: "#E6E8DC", overflow: "hidden", marginTop: 10 },
+  masteryFill: { height: "100%", borderRadius: 5, backgroundColor: colors.green },
+  masteryCaption: { color: colors.muted, fontSize: 10, marginTop: 7 },
+  versionLabel: { color: colors.muted, fontSize: 9, textAlign: "center", marginTop: 18 },
   sectionHeading: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-end", marginTop: 25, marginBottom: 13 },
   sectionEyebrow: { color: colors.green, fontSize: 9, fontWeight: "900", letterSpacing: 1.3 },
   sectionTitle: { color: colors.ink, fontSize: 20, fontWeight: "900", marginTop: 4, letterSpacing: -0.4 },
