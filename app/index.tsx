@@ -52,7 +52,8 @@ export default function HomeScreen() {
   const [progress, setProgress] = useState<Progress | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [showInstallGuide, setShowInstallGuide] = useState(false);
-  const [showApkGuide, setShowApkGuide] = useState(false);\n  const [selectedTestRegion, setSelectedTestRegion] = useState<string | null>(null);
+  const [showApkGuide, setShowApkGuide] = useState(false);
+  const [selectedTestRegion, setSelectedTestRegion] = useState<string | null>(null);\n  const [selectedTestRegion, setSelectedTestRegion] = useState<string | null>(null);
 
   useFocusEffect(
     useCallback(() => {
@@ -213,7 +214,21 @@ export default function HomeScreen() {
         <Text style={styles.rewardHint}>{doneToday && !testMode ? text.tomorrow : text.rewardHint}</Text>
         {testMode && (
           <View style={styles.testTools}>
-            <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/quiz", params: { test: "1" } })} style={styles.testButton}>
+            <Text style={styles.testRegionLabel}>Région à tester</Text>
+            <View style={styles.testRegionOptions}>
+              <Pressable accessibilityRole="button" accessibilityState={{ selected: selectedTestRegion === null }} onPress={() => setSelectedTestRegion(null)} style={[styles.testRegionOption, selectedTestRegion === null && styles.testRegionOptionSelected]}>
+                <Text style={[styles.testRegionOptionText, selectedTestRegion === null && styles.testRegionOptionTextSelected]}>Toutes</Text>
+              </Pressable>
+              {regions.map((region) => {
+                const count = questions.filter((question) => question.region === region.name).length;
+                return (
+                  <Pressable key={region.id} accessibilityRole="button" accessibilityState={{ selected: selectedTestRegion === region.name }} onPress={() => setSelectedTestRegion(region.name)} style={[styles.testRegionOption, selectedTestRegion === region.name && styles.testRegionOptionSelected]}>
+                    <Text style={[styles.testRegionOptionText, selectedTestRegion === region.name && styles.testRegionOptionTextSelected]}>{region.name} ({count})</Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+            <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/quiz", params: { test: "1", ...(selectedTestRegion ? { region: selectedTestRegion } : {}) } })} style={styles.testButton}>
               <Text style={styles.testButtonText}>Rejouer le défi du jour</Text>
             </Pressable>
             <Pressable accessibilityRole="button" onPress={() => Alert.alert("Réinitialiser ma progression", "Toute ta progression locale sera effacée.", [{ text: "Annuler", style: "cancel" }, { text: "Réinitialiser", style: "destructive", onPress: () => { const reset = resetProgressForTest(progress); void saveProgress(reset).then(() => setProgress(reset)).catch(() => Alert.alert("Erreur", "La progression n’a pas pu être réinitialisée.")); } }])} style={styles.testButton}>
@@ -348,7 +363,13 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: colors.cream },
   testBanner: { backgroundColor: colors.coral, borderRadius: 10, paddingVertical: 8, paddingHorizontal: 12, marginBottom: 12, alignSelf: "flex-start" },
   testBannerText: { color: colors.white, fontSize: 11, fontWeight: "900", letterSpacing: 1 },
-  testTools: { gap: 8, marginTop: 12, marginBottom: 8 },\n  testRegionLabel: { color: colors.ink, fontSize: 12, fontWeight: "900", marginTop: 4 },\n  testRegionOptions: { flexDirection: "row", flexWrap: "wrap", gap: 7, marginBottom: 4 },\n  testRegionOption: { borderRadius: 10, borderWidth: 1, borderColor: "#D7DCCF", backgroundColor: colors.white, paddingHorizontal: 10, paddingVertical: 8 },\n  testRegionOptionSelected: { backgroundColor: colors.green, borderColor: colors.green },\n  testRegionOptionText: { color: colors.ink, fontSize: 10, fontWeight: "800" },\n  testRegionOptionTextSelected: { color: colors.white },
+  testTools: { gap: 8, marginTop: 12, marginBottom: 8 },
+  testRegionLabel: { color: colors.ink, fontSize: 12, fontWeight: "900", marginTop: 4 },
+  testRegionOptions: { flexDirection: "row", flexWrap: "wrap", gap: 7, marginBottom: 4 },
+  testRegionOption: { borderRadius: 10, borderWidth: 1, borderColor: "#D7DCCF", backgroundColor: colors.white, paddingHorizontal: 10, paddingVertical: 8 },
+  testRegionOptionSelected: { backgroundColor: colors.green, borderColor: colors.green },
+  testRegionOptionText: { color: colors.ink, fontSize: 10, fontWeight: "800" },
+  testRegionOptionTextSelected: { color: colors.white },\n  testRegionLabel: { color: colors.ink, fontSize: 12, fontWeight: "900", marginTop: 4 },\n  testRegionOptions: { flexDirection: "row", flexWrap: "wrap", gap: 7, marginBottom: 4 },\n  testRegionOption: { borderRadius: 10, borderWidth: 1, borderColor: "#D7DCCF", backgroundColor: colors.white, paddingHorizontal: 10, paddingVertical: 8 },\n  testRegionOptionSelected: { backgroundColor: colors.green, borderColor: colors.green },\n  testRegionOptionText: { color: colors.ink, fontSize: 10, fontWeight: "800" },\n  testRegionOptionTextSelected: { color: colors.white },
   testButton: { backgroundColor: "#FBE8E2", borderWidth: 1, borderColor: colors.coral, borderRadius: 12, padding: 12 },
   testButtonText: { color: colors.ink, fontSize: 12, fontWeight: "800", textAlign: "center" },
   page: { width: "100%", maxWidth: 680, alignSelf: "center", paddingHorizontal: 22, paddingTop: 8, paddingBottom: 34 },
