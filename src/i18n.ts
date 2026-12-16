@@ -77,7 +77,7 @@ export const labels: Record<Language, Record<string, string>> = {
     streak: "Samay fan",
     day: "fan",
     days: "fan",
-    yourJourney: "SA YOONNE",
+    yourJourney: "SA YOON",
     dailyChallenge: "Jéemaayu tey",
     questions: "laaj",
     play: "Tàmbali",
