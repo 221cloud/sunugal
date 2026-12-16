@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   ActivityIndicator,
   Pressable,
@@ -8,7 +9,7 @@ import {
   View,
 } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { isTestMode } from "../src/testMode";
+import { getTestQuestions, isTestMode } from "../src/testMode";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { regions } from "../data/regions";
 import {
@@ -20,6 +21,7 @@ import {
   getLocalDateKey,
   getReplayQuestions,
   getUnlockedRegionCount,
+  questions as questionPool,
   shuffleChoices,
 } from "../src/game";
 import { labels } from "../src/i18n";
@@ -48,7 +50,8 @@ type QuizPhase = "question" | "review" | "saving" | "save-error" | "complete";
 
 export default function QuizScreen() {
   const router = useRouter();
-  const { mode, test } = useLocalSearchParams<{ mode?: string; test?: string | string[] }>();
+  const { mode, test, region } = useLocalSearchParams<{ mode?: string; test?: string | string[]; region?: string | string[] }>();
+  const testRegion = Array.isArray(region) ? region[0] : region;
   const testMode = isTestMode(test);
   const isReplay = mode === "replay";
   const isInfinite = mode === "infinite";
@@ -66,7 +69,7 @@ export default function QuizScreen() {
   useEffect(() => {
     let active = true;
     loadProgress()
-      .then((progress) => {
+      .then(async (progress) => {
         if (!active) return;
         if (!isReplay && !testMode && progress.lastPlayedDate === getLocalDateKey()) {
           setSession({ progress, questions: [] });
@@ -77,9 +80,18 @@ export default function QuizScreen() {
           ? regions
           : regions.slice(0, getUnlockedRegionCount(progress.cauris)))
           .map((region) => region.name);
-        const selectedQuestions = isReplay
-          ? getReplayQuestions(progress.missedQuestionIds)
-          : getDailyQuestions(progress.seenQuestionIds, new Date(), undefined, unlockedRegionNames);
+        let selectedQuestions: Question[];
+        if (testMode) {
+          const storageKey = `sunugal.test.lastChallenge.${testRegion || "all"}`;
+          const savedIds = await AsyncStorage.getItem(storageKey);
+          const previousIds: string[] = savedIds ? JSON.parse(savedIds) : [];
+          selectedQuestions = getTestQuestions(questionPool, testRegion, previousIds);
+          await AsyncStorage.setItem(storageKey, JSON.stringify(selectedQuestions.map((item) => item.id)));
+        } else {
+          selectedQuestions = isReplay
+            ? getReplayQuestions(progress.missedQuestionIds)
+            : getDailyQuestions(progress.seenQuestionIds, new Date(), undefined, unlockedRegionNames);
+        }
         const questions = selectedQuestions.map((question) => ({
           ...question,
           choix: shuffleChoices(question.choix),
@@ -100,7 +112,7 @@ export default function QuizScreen() {
     return () => {
       active = false;
     };
-  }, [isReplay, testMode]);
+  }, [isReplay, testMode, testRegion]);
 
   const text = labels[session?.progress.language ?? "fr"];
   const question = session?.questions[currentIndex];
@@ -111,7 +123,7 @@ export default function QuizScreen() {
       (id) => !session.progress.successfulQuestionIds.includes(id),
     ).length * CAURIS_PER_CORRECT_ANSWER;
 
-  const goHome = () => router.replace("/");
+  const goHome = () => router.replace(testMode ? "/?test=1" : "/");
 
   const chooseAnswer = (answer: string) => {
     if (phase !== "question" || selectedAnswer !== null || !question) return;
@@ -138,6 +150,10 @@ export default function QuizScreen() {
 
   const finishQuiz = () => {
     if (!session || phase !== "review") return;
+    if (testMode) {
+      setPhase("complete");
+      return;
+    }
     const result = isReplay
       ? completeReplayQuiz(session.progress, correctQuestionIds)
       : completeDailyQuiz(session.progress, session.questions, correctQuestionIds);
