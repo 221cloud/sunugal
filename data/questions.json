@@ -1109,5 +1109,275 @@
     "reponse": "Djilor",
     "explication": "À vérifier — Il a grandi à Djilor, chez sa famille maternelle.",
     "media": null
+  },
+  {
+    "id": "defi-infini-lutte-01",
+    "theme": "lutte",
+    "langue": "fr",
+    "type": "text",
+    "question": "Comment appelle-t-on la lutte sénégalaise en wolof ?",
+    "choix": [
+      "Laamb",
+      "Xalam",
+      "Sabar"
+    ],
+    "reponse": "Laamb",
+    "explication": "À vérifier — Le laamb est le sport national.",
+    "media": null
+  },
+  {
+    "id": "defi-infini-lutte-02",
+    "theme": "lutte",
+    "langue": "fr",
+    "type": "text",
+    "question": "Qu'est-ce que le bàkk dans la lutte ?",
+    "choix": [
+      "Un chant ou un poème de vantardise du lutteur",
+      "Une prise de lutte",
+      "Un tournoi de village"
+    ],
+    "reponse": "Un chant ou un poème de vantardise du lutteur",
+    "explication": "À vérifier — Les lutteurs l'utilisent pour impressionner leurs rivaux.",
+    "media": null
+  },
+  {
+    "id": "defi-infini-lutte-03",
+    "theme": "lutte",
+    "langue": "fr",
+    "type": "text",
+    "question": "Que désigne le mbapatt ?",
+    "choix": [
+      "La lutte traditionnelle sans frappe",
+      "La lutte avec frappe",
+      "Une danse initiatique"
+    ],
+    "reponse": "La lutte traditionnelle sans frappe",
+    "explication": "À vérifier — C'est l'ancêtre de la lutte simple.",
+    "media": null
+  },
+  {
+    "id": "defi-infini-lutte-04",
+    "theme": "lutte",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quand organisait-on traditionnellement le mbapatt dans les villages ?",
+    "choix": [
+      "À la fin de l'hivernage",
+      "Au Nouvel An",
+      "Lors des mariages"
+    ],
+    "reponse": "À la fin de l'hivernage",
+    "explication": "À vérifier — C'était une fête qui célébrait la fin de la saison des pluies.",
+    "media": null
+  },
+  {
+    "id": "defi-infini-lutte-05",
+    "theme": "lutte",
+    "langue": "fr",
+    "type": "text",
+    "question": "Dans quelle ville se trouve l'Arène nationale de lutte ?",
+    "choix": [
+      "Pikine",
+      "Thiès",
+      "Saint-Louis"
+    ],
+    "reponse": "Pikine",
+    "explication": "À vérifier — Elle compte 20 000 places et a été inaugurée en 2018.",
+    "media": null
+  },
+  {
+    "id": "defi-infini-lutte-06",
+    "theme": "lutte",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel pays a financé l'Arène nationale de lutte ?",
+    "choix": [
+      "La Chine",
+      "La France",
+      "Le Maroc"
+    ],
+    "reponse": "La Chine",
+    "explication": "À vérifier — Elle a été offerte au Sénégal en 2018.",
+    "media": null
+  },
+  {
+    "id": "defi-infini-lutte-07",
+    "theme": "lutte",
+    "langue": "fr",
+    "type": "text",
+    "question": "Qu'est-ce qui distingue la lutte avec frappe ?",
+    "choix": [
+      "Les coups de poing sont autorisés en plus des techniques de lutte",
+      "Les armes sont autorisées",
+      "Les combats durent une journée"
+    ],
+    "reponse": "Les coups de poing sont autorisés en plus des techniques de lutte",
+    "explication": "À vérifier — Elle s'est développée à partir des années 1990.",
+    "media": null
+  },
+  {
+    "id": "defi-infini-lutte-08",
+    "theme": "lutte",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel peuple pratiquait traditionnellement la lutte sous le nom de njom ?",
+    "choix": [
+      "Les Sérères",
+      "Les Diolas",
+      "Les Bassaris"
+    ],
+    "reponse": "Les Sérères",
+    "explication": "À vérifier — Njom est le nom sérère de la lutte.",
+    "media": null
+  },
+  {
+    "id": "defi-infini-lutte-09",
+    "theme": "lutte",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quelle chanteuse est célèbre pour sa chanson d'arène « Karo Yalla » ?",
+    "choix": [
+      "Khar Mbaye Madiaga",
+      "Viviane",
+      "Coumba Gawlo"
+    ],
+    "reponse": "Khar Mbaye Madiaga",
+    "explication": "À vérifier — Les chansons d'arène accompagnent les lutteurs.",
+    "media": null
+  },
+  {
+    "id": "defi-infini-musique-10",
+    "theme": "musique",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel genre musical, popularisé par Youssou N'Dour, est construit autour du sabar ?",
+    "choix": [
+      "Le mbalax",
+      "Le jazz",
+      "Le reggae"
+    ],
+    "reponse": "Le mbalax",
+    "explication": "À vérifier — C'est le genre le plus connu du Sénégal.",
+    "media": null
+  },
+  {
+    "id": "defi-infini-musique-11",
+    "theme": "musique",
+    "langue": "fr",
+    "type": "text",
+    "question": "Qu'est-ce que le sabar ?",
+    "choix": [
+      "Un tambour",
+      "Un luth",
+      "Une flûte"
+    ],
+    "reponse": "Un tambour",
+    "explication": "À vérifier — Il rythme le mbalax.",
+    "media": null
+  },
+  {
+    "id": "defi-infini-musique-12",
+    "theme": "musique",
+    "langue": "fr",
+    "type": "text",
+    "question": "Qu'est-ce que le xalam ?",
+    "choix": [
+      "Un luth à cordes pincées",
+      "Un tambour",
+      "Une flûte"
+    ],
+    "reponse": "Un luth à cordes pincées",
+    "explication": "À vérifier — On l'entend dans de nombreux groupes sénégalais.",
+    "media": null
+  },
+  {
+    "id": "defi-infini-musique-13",
+    "theme": "musique",
+    "langue": "fr",
+    "type": "text",
+    "question": "Dans quelle langue chante Baaba Maal ?",
+    "choix": [
+      "Le pulaar",
+      "Le wolof",
+      "Le sérère"
+    ],
+    "reponse": "Le pulaar",
+    "explication": "À vérifier — Il est né à Podor, dans le nord du pays.",
+    "media": null
+  },
+  {
+    "id": "defi-infini-musique-14",
+    "theme": "musique",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel chanteur est connu pour la chanson « Tajabone » ?",
+    "choix": [
+      "Ismaël Lô",
+      "Youssou N'Dour",
+      "Baaba Maal"
+    ],
+    "reponse": "Ismaël Lô",
+    "explication": "À vérifier — C'est l'un de ses plus grands succès.",
+    "media": null
+  },
+  {
+    "id": "defi-infini-musique-15",
+    "theme": "musique",
+    "langue": "fr",
+    "type": "text",
+    "question": "Avec quelle chanteuse Youssou N'Dour a-t-il enregistré « 7 Seconds » ?",
+    "choix": [
+      "Neneh Cherry",
+      "Angélique Kidjo",
+      "Céline Dion"
+    ],
+    "reponse": "Neneh Cherry",
+    "explication": "À vérifier — Le titre a fait connaître le chanteur dans le monde entier.",
+    "media": null
+  },
+  {
+    "id": "defi-infini-musique-16",
+    "theme": "musique",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel orchestre Youssou N'Dour a-t-il dirigé pour développer le mbalax ?",
+    "choix": [
+      "Le Super Étoile de Dakar",
+      "Le Star Band",
+      "Le Xalam"
+    ],
+    "reponse": "Le Super Étoile de Dakar",
+    "explication": "À vérifier — Il a d'abord chanté au sein du Star Band.",
+    "media": null
+  },
+  {
+    "id": "defi-infini-musique-17",
+    "theme": "musique",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quelle influence musicale marque beaucoup l'Orchestra Baobab ?",
+    "choix": [
+      "La musique afro-cubaine",
+      "Le hip-hop",
+      "Le blues"
+    ],
+    "reponse": "La musique afro-cubaine",
+    "explication": "À vérifier — Le groupe a joué dans les clubs de Dakar dans les années 1970.",
+    "media": null
+  },
+  {
+    "id": "defi-infini-musique-18",
+    "theme": "musique",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel album de Youssou N'Dour est lié au mouvement « Set Setal », qui a nettoyé et embelli Dakar ?",
+    "choix": [
+      "Set",
+      "Immigrés",
+      "The Guide"
+    ],
+    "reponse": "Set",
+    "explication": "À vérifier — « Set » signifie « propre » en wolof.",
+    "media": null
   }
 ]
