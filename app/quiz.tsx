@@ -3,6 +3,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   ActivityIndicator,
   Pressable,
+  Share,
   ScrollView,
   StyleSheet,
   Text,
@@ -124,6 +125,21 @@ export default function QuizScreen() {
     ).length * CAURIS_PER_CORRECT_ANSWER;
 
   const goHome = () => router.replace(testMode ? "/?test=1" : "/");
+
+  const reportQuestion = () => {
+    if (!question) return;
+    const message = [
+      "Signalement d'une question Sunugal",
+      `Type : ${text.reportOther}`,
+      `Identifiant : ${question.id}`,
+      `Région : ${question.region}`,
+      `Question : ${question.question}`,
+      `Choix : ${question.choix.join(" | ")}`,
+      `Réponse indiquée : ${question.reponse}`,
+      `Explication : ${question.explication}`,
+    ].join("\n");
+    void Share.share({ title: text.reportTitle, message }, { dialogTitle: text.reportTitle });
+  };
 
   const chooseAnswer = (answer: string) => {
     if (phase !== "question" || selectedAnswer !== null || !question) return;
@@ -311,6 +327,14 @@ export default function QuizScreen() {
           </View>
         </View>
 
+        <Pressable
+          accessibilityRole="button"
+          onPress={reportQuestion}
+          style={styles.reportButton}
+        >
+          <Text style={styles.reportButtonText}>⚑ {text.reportQuestion}</Text>
+        </Pressable>
+
         <View style={styles.choices}>
           {question.choix.map((choice, index) => {
             const isSelected = selectedAnswer === choice;
@@ -403,7 +427,9 @@ const styles = StyleSheet.create({
   questionText: { color: colors.white, fontSize: 22, lineHeight: 29, fontWeight: "900", marginTop: 14 },
   verifiedTag: { alignSelf: "flex-start", marginTop: 12, borderRadius: 8, backgroundColor: "rgba(255,255,255,0.12)", paddingHorizontal: 7, paddingVertical: 4 },
   verifiedText: { color: "#F8EBCF", fontSize: 9, fontWeight: "800" },
-  choices: { gap: 9, marginTop: 18 },
+  reportButton: { alignSelf: "flex-end", paddingVertical: 10, paddingHorizontal: 4, marginTop: 4 },
+  reportButtonText: { color: colors.green, fontSize: 12, fontWeight: "800", textDecorationLine: "underline" },
+  choices: { gap: 9, marginTop: 8 },
   choice: { minHeight: 56, flexDirection: "row", alignItems: "center", gap: 12, padding: 10, borderRadius: 15, backgroundColor: colors.white, borderWidth: 1.5, borderColor: "transparent" },
   choiceCorrect: { backgroundColor: colors.paleGreen, borderColor: colors.green },
   choiceIncorrect: { backgroundColor: colors.paleCoral, borderColor: colors.coral },
