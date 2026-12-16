@@ -21,6 +21,7 @@ import {
   getLocalDateKey,
   getReplayQuestions,
   getUnlockedRegionCount,
+  questions as questionPool,
   shuffleChoices,
 } from "../src/game";
 import { labels } from "../src/i18n";
@@ -68,7 +69,7 @@ export default function QuizScreen() {
   useEffect(() => {
     let active = true;
     loadProgress()
-      .then((progress) => {
+      .then(async (progress) => {
         if (!active) return;
         if (!isReplay && !testMode && progress.lastPlayedDate === getLocalDateKey()) {
           setSession({ progress, questions: [] });
@@ -79,9 +80,18 @@ export default function QuizScreen() {
           ? regions
           : regions.slice(0, getUnlockedRegionCount(progress.cauris)))
           .map((region) => region.name);
-        const selectedQuestions = isReplay
-          ? getReplayQuestions(progress.missedQuestionIds)
-          : getDailyQuestions(progress.seenQuestionIds, new Date(), undefined, unlockedRegionNames);
+        let selectedQuestions: Question[];
+        if (testMode) {
+          const storageKey = `sunugal.test.lastChallenge.${testRegion || "all"}`;
+          const savedIds = await AsyncStorage.getItem(storageKey);
+          const previousIds: string[] = savedIds ? JSON.parse(savedIds) : [];
+          selectedQuestions = getTestQuestions(questionPool, testRegion, previousIds);
+          await AsyncStorage.setItem(storageKey, JSON.stringify(selectedQuestions.map((item) => item.id)));
+        } else {
+          selectedQuestions = isReplay
+            ? getReplayQuestions(progress.missedQuestionIds)
+            : getDailyQuestions(progress.seenQuestionIds, new Date(), undefined, unlockedRegionNames);
+        }
         const questions = selectedQuestions.map((question) => ({
           ...question,
           choix: shuffleChoices(question.choix),
