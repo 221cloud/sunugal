@@ -113,7 +113,7 @@ export default function QuizScreen() {
       (id) => !session.progress.successfulQuestionIds.includes(id),
     ).length * CAURIS_PER_CORRECT_ANSWER;
 
-  const goHome = () => router.replace("/");
+  const goHome = () => router.replace(testMode ? "/?test=1" : "/");
 
   const chooseAnswer = (answer: string) => {
     if (phase !== "question" || selectedAnswer !== null || !question) return;
