@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Alert, Linking, Platform } from "react-native";
+import { Alert, AppState, Linking, Platform } from "react-native";
 import appConfig from "../app.json";
 
 type GitHubRelease = {
@@ -14,7 +14,7 @@ type GitHubRelease = {
 };
 
 function parseVersion(value: string): number[] | null {
-  const match = value.trim().replace(/^v/i, "").match(/^(\d+)\.(\d+)\.(\d+)/);
+  const match = value.trim().replace(/^v/i, "").match(/^(\d+)\.(\d+)\.(\d+)(?:[-+].*)?$/);
   return match ? match.slice(1).map(Number) : null;
 }
 
@@ -32,23 +32,34 @@ function isNewerVersion(latest: string, current: string): boolean {
   return false;
 }
 
+const RELEASES_API =
+  "https://api.github.com/repos/221cloud/sunugal/releases/latest";
+const APK_URL_PREFIX = "https://github.com/221cloud/sunugal/releases/download/";
+const CHECK_INTERVAL_MS = 5 * 60 * 1000;
+
 export default function UpdateChecker() {
   useEffect(() => {
     if (Platform.OS !== "android") return;
 
     let active = true;
+    let checking = false;
+    let lastCheckAt = 0;
+    let promptedVersion: string | null = null;
 
-    const checkForUpdate = async () => {
+    const checkForUpdate = async (force = false) => {
+      if (!active || checking || AppState.currentState !== "active") return;
+      if (!force && Date.now() - lastCheckAt < CHECK_INTERVAL_MS) return;
+
+      checking = true;
+      lastCheckAt = Date.now();
+
       try {
-        const response = await fetch(
-          "https://api.github.com/repos/221cloud/sunugal/releases/latest",
-          {
-            headers: {
-              Accept: "application/vnd.github+json",
-              "X-GitHub-Api-Version": "2022-11-28",
-            },
+        const response = await fetch(RELEASES_API, {
+          headers: {
+            Accept: "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
           },
-        );
+        });
 
         if (!response.ok) return;
 
@@ -57,26 +68,35 @@ export default function UpdateChecker() {
 
         if (
           !active ||
+          AppState.currentState !== "active" ||
           release.draft ||
           release.prerelease ||
           !latestVersion ||
+          promptedVersion === latestVersion ||
           !isNewerVersion(latestVersion, appConfig.expo.version)
         ) {
           return;
         }
 
-        const apkUrl =
-          release.assets?.find((asset) => asset.name === "Sunugal.apk")
-            ?.browser_download_url ??
-          "https://github.com/221cloud/sunugal/releases/latest/download/Sunugal.apk";
+        const apkUrl = release.assets?.find(
+          (asset) => asset.name === "Sunugal.apk",
+        )?.browser_download_url;
 
-        if (!apkUrl.startsWith("https://github.com/221cloud/sunugal/")) return;
+        // Do not offer an update if the release does not contain its APK.
+        if (
+          !apkUrl ||
+          !apkUrl.startsWith(APK_URL_PREFIX) ||
+          !apkUrl.endsWith("/Sunugal.apk")
+        ) {
+          return;
+        }
 
+        promptedVersion = latestVersion;
         const notes = release.body?.trim();
         const message = [
-          `La version ${latestVersion} de Sunugal est disponible.`,
-          notes ? `\n\nNotes de version :\n${notes.slice(0, 500)}` : "",
-          "\n\nLe téléchargement ouvrira la page de la nouvelle APK. Android te demandera de confirmer son installation.",
+          `La version ${latestVersion} de Sunugal est disponible (version installée : ${appConfig.expo.version}).`,
+          notes ? `\n\nNouveautés :\n${notes.slice(0, 500)}` : "",
+          "\n\nLe téléchargement de l'APK va commencer. Android te demandera ensuite de confirmer l'installation. Tes données restent dans l'application.",
         ].join("");
 
         Alert.alert("Mise à jour disponible", message, [
@@ -85,23 +105,31 @@ export default function UpdateChecker() {
             text: "Télécharger",
             onPress: () => {
               void Linking.openURL(apkUrl).catch(() => {
+                promptedVersion = null;
                 Alert.alert(
                   "Téléchargement impossible",
-                  "Vérifie ta connexion Internet puis réessaie depuis le lien de téléchargement de Sunugal.",
+                  "Vérifie ta connexion Internet puis réessaie à la prochaine ouverture de Sunugal.",
                 );
               });
             },
           },
         ]);
       } catch {
-        // Update checks are optional: keep the app usable when offline or GitHub is unavailable.
+        // The update check is optional: Sunugal remains usable offline.
+      } finally {
+        checking = false;
       }
     };
 
     void checkForUpdate();
 
+    const subscription = AppState.addEventListener("change", (state) => {
+      if (state === "active") void checkForUpdate();
+    });
+
     return () => {
       active = false;
+      subscription.remove();
     };
   }, []);
 
