@@ -53,7 +53,8 @@ export default function HomeScreen() {
   const [loadError, setLoadError] = useState(false);
   const [showInstallGuide, setShowInstallGuide] = useState(false);
   const [showApkGuide, setShowApkGuide] = useState(false);
-  const [selectedTestRegion, setSelectedTestRegion] = useState<string | null>(null);\n  const [selectedTestRegion, setSelectedTestRegion] = useState<string | null>(null);
+  const [selectedTestRegion, setSelectedTestRegion] = useState<string | null>(null);
+
 
   useFocusEffect(
     useCallback(() => {
@@ -369,7 +370,8 @@ const styles = StyleSheet.create({
   testRegionOption: { borderRadius: 10, borderWidth: 1, borderColor: "#D7DCCF", backgroundColor: colors.white, paddingHorizontal: 10, paddingVertical: 8 },
   testRegionOptionSelected: { backgroundColor: colors.green, borderColor: colors.green },
   testRegionOptionText: { color: colors.ink, fontSize: 10, fontWeight: "800" },
-  testRegionOptionTextSelected: { color: colors.white },\n  testRegionLabel: { color: colors.ink, fontSize: 12, fontWeight: "900", marginTop: 4 },\n  testRegionOptions: { flexDirection: "row", flexWrap: "wrap", gap: 7, marginBottom: 4 },\n  testRegionOption: { borderRadius: 10, borderWidth: 1, borderColor: "#D7DCCF", backgroundColor: colors.white, paddingHorizontal: 10, paddingVertical: 8 },\n  testRegionOptionSelected: { backgroundColor: colors.green, borderColor: colors.green },\n  testRegionOptionText: { color: colors.ink, fontSize: 10, fontWeight: "800" },\n  testRegionOptionTextSelected: { color: colors.white },
+  testRegionOptionTextSelected: { color: colors.white },
+
   testButton: { backgroundColor: "#FBE8E2", borderWidth: 1, borderColor: colors.coral, borderRadius: 12, padding: 12 },
   testButtonText: { color: colors.ink, fontSize: 12, fontWeight: "800", textAlign: "center" },
   page: { width: "100%", maxWidth: 680, alignSelf: "center", paddingHorizontal: 22, paddingTop: 8, paddingBottom: 34 },
