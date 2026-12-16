@@ -5,11 +5,15 @@ const path = require("node:path");
 const Module = require("node:module");
 const ts = require("typescript");
 
-const pool = Array.from({ length: 7 }, (_, index) => ({
-  id: `q${index + 1}`, region: "Dakar", langue: "fr", type: "text",
-  question: `Question ${index + 1}`, choix: ["A", "B"], reponse: "A",
-  explication: "Explication", media: null,
-}));
+const pool = [
+  ...Array.from({ length: 7 }, (_, index) => ({
+    id: `q${index + 1}`, region: "Dakar", langue: "fr", type: "text",
+    question: `Question ${index + 1}`, choix: ["A", "B"], reponse: "A",
+    explication: "Explication", media: null,
+  })),
+  { id: "theme-lutte", theme: "lutte", langue: "fr", type: "text", question: "Lutte ?", choix: ["A", "B"], reponse: "A", explication: "À vérifier — Test", media: null },
+  { id: "theme-musique", theme: "musique", langue: "fr", type: "text", question: "Musique ?", choix: ["A", "B"], reponse: "A", explication: "À vérifier — Test", media: null },
+];
 const regions = Array.from({ length: 14 }, (_, index) => ({ id: String(index), name: index === 0 ? "Dakar" : `Region ${index + 1}` }));
 const filename = path.resolve(__dirname, "../src/game.ts");
 const source = fs.readFileSync(filename, "utf8");
@@ -78,4 +82,33 @@ test("region thresholds unlock one additional region per fifty cauris", () => {
   assert.equal(game.getUnlockedRegionCount(49), 1);
   assert.equal(game.getUnlockedRegionCount(50), 2);
   assert.equal(game.getUnlockedRegionCount(650), 14);
+});
+
+test("regional daily challenge excludes questions without a region", () => {
+  const daily = game.getDailyQuestions([], new Date(2026, 11, 12), pool, ["Dakar"]);
+  assert.equal(daily.length, 5);
+  assert.ok(daily.every((question) => question.region === "Dakar"));
+});
+
+test("infinite challenge includes thematic questions without a region", () => {
+  const infinitePool = pool.slice(-5);
+  const selected = game.getInfiniteQuestions([], new Date(2026, 11, 12), infinitePool);
+  assert.equal(selected.length, 5);
+  assert.ok(selected.some((question) => question.theme === "lutte"));
+  assert.ok(selected.some((question) => question.theme === "musique"));
+});
+
+test("thematic questions without a region never appear in replay", () => {
+  const replay = game.getReplayQuestions(["theme-lutte", "q1"], pool);
+  assert.deepEqual(replay.map((question) => question.id), ["q1"]);
+});
+
+test("the 18 added questions have a theme, no region, and are marked to verify", () => {
+  const data = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../data/questions.json"), "utf8"));
+  const thematic = data.filter((question) => question.theme === "lutte" || question.theme === "musique");
+  assert.equal(thematic.length, 18);
+  assert.ok(thematic.every((question) => !Object.hasOwn(question, "region")));
+  assert.ok(thematic.every((question) => question.explication.startsWith("À vérifier —")));
+  assert.equal(thematic.filter((question) => question.theme === "lutte").length, 9);
+  assert.equal(thematic.filter((question) => question.theme === "musique").length, 9);
 });
