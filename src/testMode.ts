@@ -28,10 +28,10 @@ export function unlockNextRegionForTest(progress: Progress, regionCount: number)
 
 
 /** Selects a random test challenge, avoiding the previous combination when possible. */
-export function getTestQuestions<T extends { id: string; region: string }>(
+export function getTestQuestions<T extends { id: string; region?: string }>(
   pool: T[], region?: string, previousIds: string[] = [], random = Math.random,
 ): T[] {
-  const eligible = region ? pool.filter((question) => question.region === region) : [...pool];
+  const eligible = pool.filter((question) => question.region !== undefined && (!region || question.region === region));
   if (eligible.length === 0) return [];
   const count = Math.min(5, eligible.length);
   const previous = [...previousIds].sort().join("|");
