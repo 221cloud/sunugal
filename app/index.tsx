@@ -18,8 +18,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { regions } from "../data/regions";
 import { getLocalDateKey, getUnlockedRegionCount } from "../src/game";
 import { labels } from "../src/i18n";
-import { initialProgress, loadProgress, saveProgress } from "../src/storage";
-import { isTestMode, unlockNextRegionForTest } from "../src/testMode";
+import { loadProgress, saveProgress } from "../src/storage";
+import { isTestMode, resetProgressForTest, unlockNextRegionForTest } from "../src/testMode";
 import type { Language, Progress } from "../src/types";
 
 const colors = {
@@ -216,7 +216,7 @@ export default function HomeScreen() {
             <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/quiz", params: { test: "1" } })} style={styles.testButton}>
               <Text style={styles.testButtonText}>Rejouer le défi du jour</Text>
             </Pressable>
-            <Pressable accessibilityRole="button" onPress={() => Alert.alert("Réinitialiser ma progression", "Toute ta progression locale sera effacée.", [{ text: "Annuler", style: "cancel" }, { text: "Réinitialiser", style: "destructive", onPress: () => { const reset = { ...initialProgress, language: progress.language }; void saveProgress(reset).then(() => setProgress(reset)).catch(() => Alert.alert("Erreur", "La progression n’a pas pu être réinitialisée.")); } }])} style={styles.testButton}>
+            <Pressable accessibilityRole="button" onPress={() => Alert.alert("Réinitialiser ma progression", "Toute ta progression locale sera effacée.", [{ text: "Annuler", style: "cancel" }, { text: "Réinitialiser", style: "destructive", onPress: () => { const reset = resetProgressForTest(progress); void saveProgress(reset).then(() => setProgress(reset)).catch(() => Alert.alert("Erreur", "La progression n’a pas pu être réinitialisée.")); } }])} style={styles.testButton}>
               <Text style={styles.testButtonText}>Réinitialiser ma progression</Text>
             </Pressable>
             <Pressable accessibilityRole="button" onPress={() => { const updated = unlockNextRegionForTest(progress, regions.length); void saveProgress(updated).then(() => setProgress(updated)).catch(() => Alert.alert("Erreur", "La région n’a pas pu être débloquée.")); }} style={styles.testButton}>
