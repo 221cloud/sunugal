@@ -22,7 +22,7 @@ export function getReplayQuestions(
   pool: Question[] = questions,
 ): Question[] {
   const missed = new Set(missedQuestionIds);
-  return shuffleChoices(pool.filter((question) => missed.has(question.id)));
+  return shuffleChoices(pool.filter((question) => question.region !== undefined && missed.has(question.id)));
 }
 
 export function getLocalDateKey(date = new Date()): string {
@@ -53,18 +53,35 @@ function shuffleForDay<T>(items: T[], date: Date): T[] {
   return shuffled;
 }
 
+function selectChallengeQuestions(
+  eligible: Question[],
+  seenQuestionIds: string[],
+  date: Date,
+): Question[] {
+  if (eligible.length === 0) return [];
+  const seen = new Set(seenQuestionIds);
+  const freshFirst = shuffleForDay(eligible.filter((question) => !seen.has(question.id)), date);
+  const remaining = shuffleForDay(eligible.filter((question) => seen.has(question.id)), date);
+  return [...freshFirst, ...remaining].slice(0, DAILY_QUESTION_COUNT);
+}
+
 export function getDailyQuestions(
   seenQuestionIds: string[] = [],
   date = new Date(),
   pool: Question[] = questions,
   unlockedRegions: string[] = regions.map((region) => region.name),
 ): Question[] {
-  const eligible = pool.filter((question) => unlockedRegions.includes(question.region));
-  if (eligible.length === 0) return [];
-  const seen = new Set(seenQuestionIds);
-  const freshFirst = shuffleForDay(eligible.filter((question) => !seen.has(question.id)), date);
-  const remaining = shuffleForDay(eligible.filter((question) => seen.has(question.id)), date);
-  return [...freshFirst, ...remaining].slice(0, DAILY_QUESTION_COUNT);
+  const eligible = pool.filter((question) => question.region !== undefined && unlockedRegions.includes(question.region));
+  return selectChallengeQuestions(eligible, seenQuestionIds, date);
+}
+
+export function getInfiniteQuestions(
+  seenQuestionIds: string[] = [],
+  date = new Date(),
+  pool: Question[] = questions,
+): Question[] {
+  const eligible = pool.filter((question) => question.region !== undefined || question.theme === "lutte" || question.theme === "musique");
+  return selectChallengeQuestions(eligible, seenQuestionIds, date);
 }
 
 export function getNextQuestionHistory(progress: Progress, dailyQuestions: Question[]): string[] {
