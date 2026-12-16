@@ -9,6 +9,8 @@ export const labels: Record<Language, Record<string, string>> = {
     heroSubtitle: "Explore ses cultures, ses langues et ses histoires, une question à la fois.",
     cauris: "Mes cauris",
     streak: "Ma série",
+    masteryTitle: "Questions maîtrisées",
+    masteryCaption: "Chaque bonne réponse fait progresser ton parcours.",
     day: "jour",
     days: "jours",
     yourJourney: "TON AVENTURE",
@@ -75,6 +77,9 @@ export const labels: Record<Language, Record<string, string>> = {
     heroSubtitle: "Xam sa aada, làkk ak nettali, benn laaj ci benn laaj.",
     cauris: "Samay pitaaw",
     streak: "Samay fan",
+    // À vérifier — libellés wolof de la progression des questions.
+    masteryTitle: "Laaj yi nga xam",
+    masteryCaption: "Tontu bu dëgg dafay yokk sa jàng.",
     day: "fan",
     days: "fan",
     yourJourney: "SA YOON",
