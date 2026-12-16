@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { useFocusEffect, useRouter } from "expo-router";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import {
   ActivityIndicator,
   Alert,
@@ -18,7 +18,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { regions } from "../data/regions";
 import { getLocalDateKey, getUnlockedRegionCount } from "../src/game";
 import { labels } from "../src/i18n";
-import { loadProgress, saveProgress } from "../src/storage";
+import { initialProgress, loadProgress, saveProgress } from "../src/storage";
+import { isTestMode, unlockNextRegionForTest } from "../src/testMode";
 import type { Language, Progress } from "../src/types";
 
 const colors = {
@@ -46,6 +47,8 @@ function CauriIcon({ style }: { style?: StyleProp<ViewStyle> }) {
 
 export default function HomeScreen() {
   const router = useRouter();
+  const { test } = useLocalSearchParams<{ test?: string | string[] }>();
+  const testMode = isTestMode(test);
   const [progress, setProgress] = useState<Progress | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [showInstallGuide, setShowInstallGuide] = useState(false);
@@ -84,7 +87,7 @@ export default function HomeScreen() {
   const onPlay = () => {
     if (!progress) return;
     const text = labels[progress.language];
-    if (progress.lastPlayedDate === getLocalDateKey()) {
+    if (!testMode && progress.lastPlayedDate === getLocalDateKey()) {
       Alert.alert(text.doneTitle, text.doneMessage);
     } else {
       router.push("/quiz");
@@ -138,6 +141,10 @@ export default function HomeScreen() {
             ))}
           </View>
         </View>
+
+        {testMode && (
+          <View style={styles.testBanner}><Text style={styles.testBannerText}>Mode test</Text></View>
+        )}
 
         <View style={styles.hero}>
           <View style={styles.dailyTag}>
@@ -200,10 +207,23 @@ export default function HomeScreen() {
           style={({ pressed }) => [styles.playButton, pressed && styles.buttonPressed]}
         >
           <View style={styles.playIcon}><Text style={styles.playTriangle}>▶</Text></View>
-          <Text style={styles.playButtonText}>{doneToday ? text.done : text.play}</Text>
+          <Text style={styles.playButtonText}>{doneToday && !testMode ? text.done : text.play}</Text>
           <Text style={styles.buttonArrow}>→</Text>
         </Pressable>
-        <Text style={styles.rewardHint}>{doneToday ? text.tomorrow : text.rewardHint}</Text>
+        <Text style={styles.rewardHint}>{doneToday && !testMode ? text.tomorrow : text.rewardHint}</Text>
+        {testMode && (
+          <View style={styles.testTools}>
+            <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/quiz", params: { test: "1" } })} style={styles.testButton}>
+              <Text style={styles.testButtonText}>Rejouer le défi du jour</Text>
+            </Pressable>
+            <Pressable accessibilityRole="button" onPress={() => Alert.alert("Réinitialiser ma progression", "Toute ta progression locale sera effacée.", [{ text: "Annuler", style: "cancel" }, { text: "Réinitialiser", style: "destructive", onPress: () => { const reset = { ...initialProgress, language: progress.language }; void saveProgress(reset).then(() => setProgress(reset)).catch(() => Alert.alert("Erreur", "La progression n’a pas pu être réinitialisée.")); } }])} style={styles.testButton}>
+              <Text style={styles.testButtonText}>Réinitialiser ma progression</Text>
+            </Pressable>
+            <Pressable accessibilityRole="button" onPress={() => { const updated = unlockNextRegionForTest(progress, regions.length); void saveProgress(updated).then(() => setProgress(updated)).catch(() => Alert.alert("Erreur", "La région n’a pas pu être débloquée.")); }} style={styles.testButton}>
+              <Text style={styles.testButtonText}>Débloquer la région suivante</Text>
+            </Pressable>
+          </View>
+        )}
         {Platform.OS === "android" && (
           <View style={styles.installCard}>
             <Pressable
@@ -312,7 +332,7 @@ export default function HomeScreen() {
           <Text style={styles.unlockHint}>{text.unlockHint}</Text>
           <Pressable
             accessibilityRole="button"
-            onPress={() => router.push("/carte")}
+            onPress={() => router.push({ pathname: "/carte", params: testMode ? { test: "1" } : {} })}
             style={({ pressed }) => [styles.mapButton, pressed && styles.buttonPressed]}
           >
             <Text style={styles.mapButtonText}>{text.viewMap}</Text>
@@ -326,6 +346,11 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: colors.cream },
+  testBanner: { backgroundColor: colors.coral, borderRadius: 10, paddingVertical: 8, paddingHorizontal: 12, marginBottom: 12, alignSelf: "flex-start" },
+  testBannerText: { color: colors.white, fontSize: 11, fontWeight: "900", letterSpacing: 1 },
+  testTools: { gap: 8, marginTop: 12, marginBottom: 8 },
+  testButton: { backgroundColor: "#FBE8E2", borderWidth: 1, borderColor: colors.coral, borderRadius: 12, padding: 12 },
+  testButtonText: { color: colors.ink, fontSize: 12, fontWeight: "800", textAlign: "center" },
   page: { width: "100%", maxWidth: 680, alignSelf: "center", paddingHorizontal: 22, paddingTop: 8, paddingBottom: 34 },
   centered: { flex: 1, backgroundColor: colors.cream, alignItems: "center", justifyContent: "center", padding: 28 },
   errorTitle: { color: colors.ink, fontSize: 20, fontWeight: "800", textAlign: "center" },
