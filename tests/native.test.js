@@ -22,8 +22,8 @@ test("native navigation, quiz logic, and regional map use React Native and Expo 
     assert.ok(screen.includes('from "expo-router"'));
     assert.doesNotMatch(screen, /\b(window|document|navigator|localStorage)\b/);
   }
-  assert.ok(home.includes('router.push("/quiz")'));
-  assert.ok(home.includes('router.push("/carte")'));
+  assert.ok(home.includes('pathname: "/quiz"'));
+  assert.ok(home.includes('pathname: "/carte"'));
   assert.ok(quiz.includes("getDailyQuestions"));
   assert.ok(quiz.includes("shuffleChoices"));
   assert.ok(map.includes("getUnlockedRegionCount"));
