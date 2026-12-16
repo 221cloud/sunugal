@@ -140,6 +140,10 @@ export default function QuizScreen() {
 
   const finishQuiz = () => {
     if (!session || phase !== "review") return;
+    if (testMode) {
+      setPhase("complete");
+      return;
+    }
     const result = isReplay
       ? completeReplayQuiz(session.progress, correctQuestionIds)
       : completeDailyQuiz(session.progress, session.questions, correctQuestionIds);
