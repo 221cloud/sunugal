@@ -81,7 +81,7 @@ test("region thresholds unlock one additional region per fifty cauris", () => {
 });
 
 
-test("Sédhiou and Tambacounda each have eight questions, including the four additions marked to verify", () => {
+test("Sédhiou and Tambacounda each have six questions, including the four additions marked to verify", () => {
   const data = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../data/questions.json"), "utf8"));
   for (const region of ["Sédhiou", "Tambacounda"]) {
     assert.equal(data.filter((question) => question.region === region).length, 6);
