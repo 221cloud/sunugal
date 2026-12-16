@@ -67,10 +67,10 @@ test("Android update checker validates the release APK and retries when the app 
 });
 
 
-test("quiz exposes a categorized question-report flow using the native share sheet", () => {
+test("quiz exposes a question-report action using the native share sheet", () => {
   const quiz = read("app/quiz.tsx");
   const translations = read("src/i18n.ts");
-  assert.ok(quiz.includes("Alert.alert(text.reportTitle"));
+  assert.ok(quiz.includes("const reportQuestion = () =>"));
   assert.ok(quiz.includes("Share.share({ title: text.reportTitle, message }"));
   assert.ok(quiz.includes("question.id"));
   assert.ok(quiz.includes("question.region"));
