@@ -79,3 +79,21 @@ test("region thresholds unlock one additional region per fifty cauris", () => {
   assert.equal(game.getUnlockedRegionCount(50), 2);
   assert.equal(game.getUnlockedRegionCount(650), 14);
 });
+
+
+test("Sédhiou and Tambacounda each have six questions, including the four additions marked to verify", () => {
+  const data = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../data/questions.json"), "utf8"));
+  for (const region of ["Sédhiou", "Tambacounda"]) {
+    assert.equal(data.filter((question) => question.region === region).length, 6);
+  }
+  const addedIds = [
+    "sedhiou-capitale-casamance-1906",
+    "sedhiou-port-fluvial-marsassoum",
+    "tambacounda-carrefour-est-senegal",
+    "tambacounda-fleuve-bakel",
+  ];
+  const added = data.filter((question) => addedIds.includes(question.id));
+  assert.equal(added.length, 4);
+  assert.ok(added.every((question) => question.explication.startsWith("À vérifier —")));
+  assert.ok(added.every((question) => question.choix[0] === question.reponse));
+});

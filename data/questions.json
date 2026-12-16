@@ -1109,5 +1109,65 @@
     "reponse": "Djilor",
     "explication": "À vérifier — Il a grandi à Djilor, chez sa famille maternelle.",
     "media": null
+  },
+  {
+    "id": "sedhiou-capitale-casamance-1906",
+    "region": "Sédhiou",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quelle ville a été la capitale de la Casamance jusqu'en 1906 ?",
+    "choix": [
+      "Sédhiou",
+      "Kolda",
+      "Ziguinchor"
+    ],
+    "reponse": "Sédhiou",
+    "explication": "À vérifier — La capitale a ensuite été transférée à Ziguinchor, dont le port s'était développé.",
+    "media": null
+  },
+  {
+    "id": "sedhiou-port-fluvial-marsassoum",
+    "region": "Sédhiou",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quelle commune de la région de Sédhiou avait l'un des principaux ports fluviaux d'Afrique de l'Ouest avant 1906 ?",
+    "choix": [
+      "Marsassoum",
+      "Goudomp",
+      "Bounkiling"
+    ],
+    "reponse": "Marsassoum",
+    "explication": "À vérifier — Le port faisait transiter des produits agricoles vers la Guinée-Bissau, la Gambie et le Mali.",
+    "media": null
+  },
+  {
+    "id": "tambacounda-carrefour-est-senegal",
+    "region": "Tambacounda",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quelle ville, à environ 460 km à l'est de Dakar, est le grand carrefour du Sénégal oriental ?",
+    "choix": [
+      "Tambacounda",
+      "Kolda",
+      "Matam"
+    ],
+    "reponse": "Tambacounda",
+    "explication": "À vérifier — Elle est proche de plusieurs frontières.",
+    "media": null
+  },
+  {
+    "id": "tambacounda-fleuve-bakel",
+    "region": "Tambacounda",
+    "langue": "fr",
+    "type": "text",
+    "question": "Quel fleuve passe à Bakel, face à la Mauritanie ?",
+    "choix": [
+      "Le fleuve Sénégal",
+      "Le fleuve Gambie",
+      "Le fleuve Casamance"
+    ],
+    "reponse": "Le fleuve Sénégal",
+    "explication": "À vérifier — Une pirogue relie Bakel au village mauritanien de Gouraye.",
+    "media": null
   }
 ]
