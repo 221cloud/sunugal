@@ -18,6 +18,7 @@ import {
   completeReplayQuiz,
   DAILY_QUESTION_COUNT,
   getDailyQuestions,
+  getInfiniteQuestions,
   getLocalDateKey,
   getReplayQuestions,
   getUnlockedRegionCount,
@@ -90,7 +91,9 @@ export default function QuizScreen() {
         } else {
           selectedQuestions = isReplay
             ? getReplayQuestions(progress.missedQuestionIds)
-            : getDailyQuestions(progress.seenQuestionIds, new Date(), undefined, unlockedRegionNames);
+            : isInfinite
+              ? getInfiniteQuestions(progress.seenQuestionIds)
+              : getDailyQuestions(progress.seenQuestionIds, new Date(), undefined, unlockedRegionNames);
         }
         const questions = selectedQuestions.map((question) => ({
           ...question,
@@ -303,7 +306,7 @@ export default function QuizScreen() {
 
         <View style={styles.questionCard}>
           <View style={styles.regionTag}>
-            <Text style={styles.regionTagText}>{question.region.toUpperCase()}</Text>
+            <Text style={styles.regionTagText}>{(question.region ?? question.theme ?? "").toUpperCase()}</Text>
           </View>
           <Text style={styles.questionText}>{question.question}</Text>
           <View style={styles.verifiedTag}>

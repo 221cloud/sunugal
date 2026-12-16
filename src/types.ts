@@ -3,7 +3,8 @@ export type QuestionType = "text" | "image" | "audio";
 
 export interface Question {
   id: string;
-  region: string;
+  region?: string;
+  theme?: "lutte" | "musique";
   langue: Language;
   type: QuestionType;
   question: string;

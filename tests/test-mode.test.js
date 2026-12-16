@@ -90,3 +90,17 @@ test("region selection is exposed only in test mode and test results do not alte
   assert.match(quiz, /sunugal\.test\.lastChallenge/);
   assert.match(quiz, /if \(testMode\) \{\s*setPhase\("complete"\)/);
 });
+
+test("test mode excludes questions without a region from all and regional selections", () => {
+  const pool = [
+    ...Array.from({ length: 6 }, (_, index) => ({ id: `q${index + 1}`, region: "Dakar" })),
+    { id: "theme-lutte", theme: "lutte" },
+    { id: "theme-musique", theme: "musique" },
+  ];
+  const all = getTestQuestions(pool, undefined, [], () => 0.25);
+  const dakar = getTestQuestions(pool, "Dakar", [], () => 0.25);
+  assert.equal(all.length, 5);
+  assert.ok(all.every((question) => question.region === "Dakar"));
+  assert.ok(dakar.every((question) => question.region === "Dakar"));
+  assert.ok(!all.some((question) => question.theme));
+});
