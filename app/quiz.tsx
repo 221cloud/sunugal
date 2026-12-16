@@ -128,6 +128,7 @@ export default function QuizScreen() {
   const goHome = () => router.replace(testMode ? "/?test=1" : "/");
 
   const shareQuestionReport = (category: string) => {
+    if (!question) return;
     const message = [
       `${text.reportCategory}: ${category}`,
       `${text.reportId} : ${question.id}`,
