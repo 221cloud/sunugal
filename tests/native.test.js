@@ -65,3 +65,19 @@ test("Android update checker validates the release APK and retries when the app 
   assert.ok(checker.includes("Le téléchargement de l'APK va commencer"));
   assert.doesNotMatch(checker, /releases\/latest\/download\/Sunugal\.apk/);
 });
+
+
+test("quiz exposes a categorized question-report flow using the native share sheet", () => {
+  const quiz = read("app/quiz.tsx");
+  const translations = read("src/i18n.ts");
+  assert.ok(quiz.includes("Alert.alert(text.reportTitle"));
+  assert.ok(quiz.includes("Share.share({ title: text.reportTitle, message }"));
+  assert.ok(quiz.includes("question.id"));
+  assert.ok(quiz.includes("question.region"));
+  assert.ok(quiz.includes("question.reponse"));
+  assert.ok(quiz.includes("onPress={reportQuestion}"));
+  for (const key of ["reportQuestion", "reportAnswer", "reportExplanationOption", "reportWording", "reportOther"]) {
+    assert.ok(translations.includes(key + ":"));
+  }
+  assert.ok(translations.includes("À vérifier — libellés wolof du signalement."));
+});
